@@ -3,388 +3,279 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Taller Gestión</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
-    />
+    <title>DakarCar · Gestión del taller</title>
+    <script>
+      // Aplica el tema guardado antes de pintar, para que no parpadee al cargar
+      try {
+        if (localStorage.getItem('tema') === 'oscuro') document.documentElement.dataset.tema = 'oscuro';
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="/vendor/iconos.css" />
     <style>
+      /* ═══════════════════════════════════════════════════════════════════════
+         Lineamiento visual: Guía de diseño DAC.
+         Las zonas de trabajo usan ROLES (--t-*); nunca colores sueltos.
+         ═══════════════════════════════════════════════════════════════════════ */
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap; src: url('/vendor/fonts/poppins-latin-300-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('/vendor/fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url('/vendor/fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('/vendor/fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url('/vendor/fonts/poppins-latin-700-normal.woff2') format('woff2'); }
+
       :root {
-        --app-max-width: 100%;
-        --bg-out: #050505;
-        --bg: #0f0f0f;
-        --surface: #181818;
-        --surface2: #222222;
-        --border: rgba(255, 255, 255, 0.08);
-        --border2: rgba(255, 255, 255, 0.14);
-        --text: #f0f0f0;
-        --muted: #888;
-        --accent: #e8c547;
-        --accent-dim: rgba(232, 197, 71, 0.12);
-        --red: #e24b4a;
-        --red-dim: rgba(226, 75, 74, 0.12);
-        --green: #4caf7d;
-        --green-dim: rgba(76, 175, 125, 0.1);
-        --blue: #4a9ee8;
-        --blue-dim: rgba(74, 158, 232, 0.1);
-        --orange: #e8904a;
-        --orange-dim: rgba(232, 144, 74, 0.1);
-        --mono: 'Roboto Mono', 'Courier New', monospace;
-        --sans: 'Roboto', sans-serif;
-        --r: 8px;
+        /* Identidad */
+        --noche: #01002a;
+        --profundo: #00122d;
+        --anil: #010158;
+        --anil-claro: #002a5e;
+        --celeste: #f0f7ff;
+        --cian-luz: #7dd3fc;
+        --cian: #38bdf8;
+        --cian-fuerte: #0369a1;
+        --naranja: #fa623c;
+        --naranja-oscuro: #b8381a;
+        --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+        --barra: linear-gradient(90deg, #0c0c46, #0e0c52 45%, #0c1a54 82%, #0c0c46);
+        --menu: linear-gradient(180deg, #0c0c46 0%, #0e0c52 55%, #0c1a54 100%);
+
+        /* Roles (claro) */
+        --t-fondo: #f0f7ff;
+        --t-superficie: #ffffff;
+        --t-texto: #01002a;
+        --t-titulo: #010158;
+        --t-acento: #0369a1;
+        --t-principal: #010158;
+        --sombra-tinte: 1 0 88;
+        color-scheme: light;
+
+        /* Estados */
+        --ok: #16a34a;
+        --error: #dc2626;
+        --atencion: #b8381a;
+
+        /* Alias que usa el JavaScript en estilos en línea: apuntan a los roles */
+        --bg: var(--t-fondo);
+        --surface: var(--t-superficie);
+        --surface2: color-mix(in srgb, var(--t-titulo) 4%, var(--t-superficie));
+        --border: color-mix(in srgb, var(--t-titulo) 10%, transparent);
+        --border2: color-mix(in srgb, var(--t-titulo) 20%, transparent);
+        --text: var(--t-texto);
+        --muted: color-mix(in srgb, var(--t-texto) 60%, var(--t-superficie));
+        --accent: var(--t-acento);
+        --accent-dim: color-mix(in srgb, var(--t-acento) 11%, transparent);
+        --red: var(--error);
+        --red-dim: color-mix(in srgb, var(--error) 10%, transparent);
+        --green: var(--ok);
+        --green-dim: color-mix(in srgb, var(--ok) 10%, transparent);
+        --blue: var(--t-acento);
+        --blue-dim: var(--accent-dim);
+        --orange: var(--atencion);
+        --orange-dim: color-mix(in srgb, var(--naranja) 13%, transparent);
+        --sans: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+        --mono: var(--sans);
+        --r: 16px;
       }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      html,
-      body {
-        background: var(--bg-out);
-        color: var(--text);
-        font-family: var(--sans);
-        font-size: 14px;
-        height: 100vh;
-        overflow: hidden;
-      }
-      a {
-        color: inherit;
-        text-decoration: none;
+      :root[data-tema='oscuro'] {
+        --t-fondo: #0b1220;
+        --t-superficie: #141d2f;
+        --t-texto: #e2e8f0;
+        --t-titulo: #f8fafc;
+        --t-acento: #7dd3fc;
+        --t-principal: #0284c7;
+        --noche: #0b1220;
+        --profundo: #0f172a;
+        --anil: #1b2742;
+        --anil-claro: #273556;
+        --barra: linear-gradient(90deg, #0f172a, #111a30 45%, #122038 82%, #0f172a);
+        --menu: linear-gradient(180deg, #0f172a 0%, #111a30 55%, #122038 100%);
+        --sombra-tinte: 0 0 0;
+        --ok: #4ade80;
+        --error: #f87171;
+        --atencion: #fa623c;
+        color-scheme: dark;
       }
 
-      /* ── LAYOUT ── */
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        background: var(--t-fondo);
+        color: var(--t-texto);
+        font-family: var(--sans);
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      a { color: var(--t-acento); text-decoration: none; text-underline-offset: 3px; }
+      a:hover { text-decoration: underline; }
+      ::selection { background: rgb(56 189 248 / 0.3); }
+      input, textarea { caret-color: var(--t-acento); }
+      * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--t-titulo) 22%, transparent) transparent; }
+      :focus-visible { outline: 2px solid var(--t-acento); outline-offset: 2px; }
+      button { font-family: inherit; }
+
+      /* ── ESTRUCTURA ── */
       .app {
         display: grid;
-        grid-template-columns: 220px 1fr;
-        grid-template-rows: 52px 1fr;
-        width: 100%;
-        max-width: var(--app-max-width);
-        margin: 0 auto;
+        grid-template-columns: 236px 1fr;
+        grid-template-rows: 64px 1fr;
         height: 100vh;
-        background: var(--bg);
-        box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        height: 100dvh;
         position: relative;
         overflow: hidden;
       }
-      .menu-btn {
-        display: none;
+
+      /* Barra superior: azul de identidad */
+      .topbar {
+        grid-column: 1 / -1;
+        background: var(--barra);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 24px;
+        position: relative;
+        z-index: 230;
+        box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+      }
+      .topbar-brand { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+      .logo {
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.3em;
+        white-space: nowrap;
+        color: #fff;
+      }
+      .logo span { color: var(--cian-luz); }
+      .topbar-subtitle {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgb(255 255 255 / 0.55);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+      .menu-btn,
+      .notif-btn {
+        position: relative;
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        border: 0;
         background: none;
-        border: none;
-        color: var(--muted);
+        color: rgb(255 255 255 / 0.75);
         cursor: pointer;
-        padding: 6px;
-        border-radius: 6px;
-        margin-right: 8px;
-        transition: all 0.15s;
+        font-size: 19px;
+        transition: background 0.2s, color 0.2s, transform 0.15s;
+      }
+      .menu-btn { display: none; margin-left: -8px; }
+      .menu-btn:hover,
+      .notif-btn:hover { color: #fff; background: rgb(255 255 255 / 0.08); }
+      .menu-btn:active,
+      .notif-btn:active { transform: scale(0.95); }
+      .notif-badge {
+        position: absolute;
+        top: 7px;
+        right: 8px;
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: var(--naranja);
+        box-shadow: 0 0 0 2px #0e0c52;
+        display: none;
+      }
+      .interruptor {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgb(255 255 255 / 0.2);
+        background: rgb(255 255 255 / 0.06);
+        color: #fff;
+        font: 500 12px/1 var(--sans);
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      }
+      .interruptor i { font-size: 15px; color: var(--cian-luz); }
+      .interruptor:hover { border-color: rgb(255 255 255 / 0.4); background: rgb(255 255 255 / 0.1); }
+      .interruptor:active { transform: scale(0.95); }
+      .topbar :focus-visible,
+      .sidebar :focus-visible { outline-color: var(--cian-luz); }
+
+      /* Menú lateral: azul para recorrer */
+      .sidebar {
+        background: var(--menu);
+        color: rgb(255 255 255 / 0.72);
+        padding: 12px 0 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        overflow-y: auto;
+        width: 236px;
+        scrollbar-color: rgb(255 255 255 / 0.2) transparent;
+      }
+      .nav-section {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgb(255 255 255 / 0.4);
+        padding: 18px 26px 6px;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 12px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+      }
+      .nav-item i { font-size: 18px; transition: color 0.2s; }
+      .nav-item:hover { color: #fff; background: rgb(255 255 255 / 0.07); }
+      .nav-item.active { color: #fff; background: rgb(125 211 252 / 0.15); }
+      .nav-item.active i { color: var(--cian-luz); }
+      .sidebar-pie {
+        margin-top: auto;
+        padding: 18px 26px;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgb(255 255 255 / 0.4);
+        border-top: 1px solid rgb(255 255 255 / 0.07);
       }
 
       .mobile-overlay {
         display: none;
         position: fixed;
-        inset: 52px 0 0 0;
-        background: rgba(0,0,0,0.5);
+        inset: 64px 0 0 0;
+        background: color-mix(in srgb, var(--noche) 55%, transparent);
+        backdrop-filter: blur(3px);
         z-index: 210;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.3s var(--ease-suave);
         pointer-events: none;
       }
-      .mobile-overlay.active {
-        display: block;
-        opacity: 1;
-        pointer-events: auto;
-      }
+      .mobile-overlay.active { display: block; opacity: 1; pointer-events: auto; }
 
-      @media (max-width: 768px) {
-        .menu-btn {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .app {
-          grid-template-columns: 1fr;
-          grid-template-rows: 52px 1fr;
-        }
-        .sidebar {
-          position: fixed;
-          top: 52px;
-          left: -220px;
-          width: 220px;
-          height: calc(100vh - 52px);
-          z-index: 220;
-          transition: left 0.3s ease;
-          box-shadow: 2px 0 8px rgba(0,0,0,0.3);
-          background: var(--surface);
-        }
-        .sidebar.open {
-          left: 0;
-        }
-        .topbar {
-          padding: 0 16px;
-          justify-content: space-between;
-        }
-        .topbar-brand {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 4px;
-          width: 100%;
-          min-width: 0;
-        }
-        .topbar-subtitle {
-          color: var(--muted);
-          font-size: 12px;
-          font-family: var(--mono);
-          white-space: normal;
-          max-width: 100%;
-          overflow-wrap: break-word;
-        }
-        .topbar-right {
-          margin-left: 0;
-          width: 100%;
-          justify-content: flex-end;
-          display: flex;
-          min-width: 0;
-        }
-        .main {
-          padding: 16px;
-          min-width: 0;
-        }
-        .stats-row {
-          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-          gap: 8px;
-        }
-        .form-grid,
-        .detail-grid {
-          grid-template-columns: 1fr !important;
-        }
-        .modal {
-          width: calc(100% - 32px);
-          max-height: calc(100vh - 32px);
-          margin: 16px;
-        }
-        .search-wrap,
-        .search-input {
-          width: 100% !important;
-          max-width: none;
-        }
-        .page-header > div,
-        .page-header .btn {
-          min-width: 0;
-        }
-        .page-header {
-          flex-wrap: wrap;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 8px;
-        }
-        .topbar {
-          flex-wrap: wrap;
-        }
-        .topbar-brand {
-          width: 100%;
-          flex-direction: column;
-          align-items: flex-start;
-        }
-        .topbar-subtitle {
-          white-space: normal;
-        }
-        .topbar-right {
-          width: 100%;
-          justify-content: flex-end;
-        }
-        .filter-bar {
-          flex-direction: column;
-          align-items: stretch;
-        }
-        .search-wrap,
-        .select-filter {
-          width: 100%;
-        }
-        .search-input {
-          width: 100%;
-        }
-        .table-wrap {
-          width: 100%;
-        }
-        .page {
-          gap: 16px;
-        }
-      }
-      @media (max-width: 540px) {
-        .stats-row {
-          grid-template-columns: 1fr;
-        }
-        .page-title {
-          font-size: 16px;
-        }
-        .novedad-card {
-          grid-template-columns: 1fr;
-        }
-        .topbar-brand {
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 4px;
-        }
-        .topbar-subtitle {
-          white-space: normal;
-        }
-        .topbar-right {
-          width: 100%;
-          justify-content: flex-end;
-        }
-        .filter-bar {
-          flex-direction: column;
-          align-items: stretch;
-        }
-        .filter-btn {
-          width: 100%;
-        }
-        .page-sub {
-          font-size: 11px;
-        }
-        .btn {
-          width: 100%;
-          justify-content: center;
-        }
-      }
-      .topbar {
-        grid-column: 1/-1;
-        background: var(--surface);
-        border-bottom: 1px solid var(--border);
-        display: flex;
-        align-items: center;
-        padding: 0 20px;
-        gap: 16px;
-        position: relative;
-        z-index: 230;
-        flex-wrap: nowrap;
-        min-height: 52px;
-      }
-      .topbar-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-      }
-      .topbar-subtitle {
-        color: var(--muted);
-        font-size: 12px;
-        font-family: var(--mono);
-        white-space: nowrap;
-        display: inline-block;
-        min-width: 0;
-        max-width: 280px;
-        text-overflow: ellipsis;
-        overflow: hidden;
-      }
-      .topbar-right {
-        flex: 0 0 auto;
-      }
-      .menu-btn:hover {
-        color: var(--text);
-        background: var(--surface2);
-      }
-      .logo {
-        font-family: var(--mono);
-        font-size: 13px;
-        color: var(--red);
-        font-weight: bold;
-        letter-spacing: 0.05em;
-        flex: 0 0 auto;
-        white-space: nowrap;
-      }
-      .topbar-right {
-        margin-left: auto;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .notif-btn {
-        position: relative;
-        background: none;
-        border: none;
-        color: var(--muted);
-        cursor: pointer;
-        padding: 6px;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        transition: all 0.15s;
-      }
-      .notif-btn:hover {
-        color: var(--text);
-        background: var(--surface2);
-      }
-      .notif-badge {
-        position: absolute;
-        top: 2px;
-        right: 2px;
-        width: 8px;
-        height: 8px;
-        background: var(--red);
-        border-radius: 50%;
-        border: 2px solid var(--surface);
-        display: none;
-      }
-      .sidebar {
-        background: var(--surface);
-        border-right: 1px solid var(--border);
-        padding: 16px 0;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        overflow-y: auto;
-        min-height: calc(100vh - 52px);
-        width: 220px;
-        min-width: 220px;
-      }
-      .nav-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 9px 16px;
-        font-size: 13px;
-        color: var(--muted);
-        cursor: pointer;
-        border-left: 2px solid transparent;
-        transition: all 0.15s;
-      }
-      .nav-item:hover {
-        color: var(--text);
-        background: var(--surface2);
-      }
-      .nav-item.active {
-        color: var(--accent);
-        border-left-color: var(--accent);
-        background: var(--accent-dim);
-      }
-      .nav-item i {
-        font-size: 16px;
-      }
-      .nav-section {
-        font-size: 10px;
-        font-family: var(--mono);
-        color: var(--muted);
-        padding: 12px 16px 4px;
-        letter-spacing: 0.1em;
-        opacity: 0.5;
-      }
+      /* Área de trabajo: claro para trabajar */
       .main {
-        background: var(--bg);
+        background: var(--t-fondo);
         overflow-y: auto;
-        padding: 24px 32px;
+        padding: 32px 24px 48px;
         min-width: 0;
-        min-height: calc(100vh - 52px);
         width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
       }
       .page {
         display: none;
@@ -392,461 +283,440 @@
         gap: 20px;
         min-width: 0;
         width: 100%;
-        max-width: 1200px;
+        max-width: 1280px;
         margin: 0 auto;
       }
-      .page.active {
-        display: flex;
-      }
+      .page.active { display: flex; animation: aparecer 0.7s var(--ease-suave) both; }
+      @keyframes aparecer { from { opacity: 0; transform: translateY(14px); } }
 
       /* ── COMPONENTES ── */
       .page-header {
         display: flex;
-        align-items: flex-start;
+        align-items: flex-end;
         justify-content: space-between;
-        gap: 12px;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 4px;
       }
       .page-title {
-        font-size: 18px;
+        font-size: 30px;
         font-weight: 600;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: var(--t-titulo);
       }
-      .page-sub {
-        font-size: 12px;
-        color: var(--muted);
-        margin-top: 3px;
-        font-family: var(--mono);
-      }
+      .page-sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
       .btn {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
-        padding: 8px 16px;
-        border-radius: var(--r);
-        font-size: 13px;
-        font-family: var(--sans);
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 0;
+        font: 600 14px/1.2 var(--sans);
         cursor: pointer;
-        border: none;
-        font-weight: 500;
-        transition: all 0.15s;
         white-space: nowrap;
+        transition: filter 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
       }
-      .btn-primary {
-        background: var(--accent);
-        color: #0f0f0f;
-      }
-      .btn-primary:hover {
-        background: #f0cd50;
-      }
+      .btn i { font-size: 16px; }
+      .btn:active { transform: scale(0.95); }
+      .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+      .btn-primary { background: var(--t-principal); color: #fff; box-shadow: 0 1px 2px rgb(var(--sombra-tinte) / 0.15); }
+      .btn-primary:hover:not(:disabled) { filter: brightness(1.25); }
       .btn-ghost {
-        background: transparent;
-        color: var(--muted);
-        border: 1px solid var(--border2);
+        background: var(--t-superficie);
+        color: var(--t-titulo);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-titulo) 20%, transparent);
       }
-      .btn-ghost:hover {
-        color: var(--text);
-        background: var(--surface2);
-      }
+      .btn-ghost:hover:not(:disabled) { background: var(--t-fondo); }
+      .btn-danger { background: var(--error); color: #fff; }
+      .btn-danger:hover:not(:disabled) { filter: brightness(1.1); }
+      :root[data-tema='oscuro'] .btn-danger { background: #dc2626; }
       .btn-green {
         background: var(--green-dim);
-        color: var(--green);
-        border: 1px solid rgba(76, 175, 125, 0.25);
+        color: var(--ok);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 30%, transparent);
       }
-      .btn-green:hover {
-        background: rgba(76, 175, 125, 0.18);
+      .btn-green:hover:not(:disabled) { background: color-mix(in srgb, var(--ok) 18%, transparent); }
+
+      /* «Agregar»: punto blanco que se expande hasta mostrar el + girando */
+      .btn-agregar { padding: 0 6px 0 18px; gap: 10px; }
+      .btn-agregar .circ { position: relative; width: 28px; height: 28px; display: grid; place-items: center; }
+      .btn-agregar .punto {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: #fff;
+        transform: scale(0.28);
+        transition: transform 0.3s var(--ease-suave);
       }
+      .btn-agregar .mas {
+        position: relative;
+        font-size: 16px;
+        color: var(--t-principal);
+        transform: scale(0);
+        transition: transform 0.3s var(--ease-suave);
+      }
+      .btn-agregar:hover .punto,
+      .btn-agregar:focus-visible .punto { transform: scale(1); }
+      .btn-agregar:hover .mas,
+      .btn-agregar:focus-visible .mas { transform: scale(1) rotate(90deg); }
+      .btn-agregar:hover { filter: none !important; }
+
+      /* Paneles */
       .stats-row {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
         min-width: 0;
       }
-      .stat-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--r);
-        padding: 16px;
-        min-width: 0;
+      .stat-card,
+      .card,
+      .stock-categoria,
+      .novedad-card {
+        background: var(--t-superficie);
+        border-radius: 16px;
+        box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05);
       }
+      .stat-card { padding: 20px 22px; min-width: 0; }
       .stat-label {
-        font-size: 11px;
-        font-family: var(--mono);
-        color: var(--muted);
-        letter-spacing: 0.05em;
-        margin-bottom: 8px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--t-titulo) 70%, transparent);
+        margin-bottom: 12px;
         display: flex;
         align-items: center;
-        gap: 6px;
-        white-space: normal;
-        line-height: 1.2;
+        gap: 8px;
+        line-height: 1.3;
       }
+      .stat-label i { font-size: 15px; color: var(--t-acento); }
       .stat-val {
-        font-size: 28px;
+        font-size: 34px;
         font-weight: 600;
         line-height: 1;
+        letter-spacing: -0.02em;
+        color: var(--t-titulo);
+        font-variant-numeric: tabular-nums;
       }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--r);
-      }
+      .card { overflow: hidden; }
       .card-header {
-        padding: 14px 16px;
+        padding: 16px 20px;
         border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
       }
       .card-title {
-        font-size: 13px;
-        font-weight: 500;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--t-titulo);
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
       }
-      
-      .table-wrap {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 800px;
-      }
+      .card-title i { font-size: 18px; }
+
+      /* Tablas */
+      .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      table { width: 100%; border-collapse: collapse; min-width: 800px; font-variant-numeric: tabular-nums; }
+      thead { background: color-mix(in srgb, var(--t-titulo) 4%, transparent); }
       th {
-        font-size: 11px;
-        font-family: var(--mono);
-        color: var(--muted);
-        padding: 10px 16px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         text-align: left;
+        color: color-mix(in srgb, var(--t-titulo) 62%, transparent);
+        padding: 12px 16px;
         border-bottom: 1px solid var(--border);
-        letter-spacing: 0.05em;
         white-space: nowrap;
       }
       td {
         padding: 12px 16px;
-        border-bottom: 1px solid var(--border);
-        font-size: 13px;
+        border-top: 1px solid color-mix(in srgb, var(--t-titulo) 6%, transparent);
+        font-size: 13.5px;
         vertical-align: middle;
       }
-      tr:last-child td {
-        border-bottom: none;
-      }
-      tr:hover td {
-        background: rgba(255, 255, 255, 0.02);
-      }
-      .mono {
-        font-family: var(--mono);
-        font-size: 12px;
-      }
+      tbody tr:first-child td { border-top: 0; }
+      tbody tr { transition: background 0.2s; }
+      tbody tr:hover td { background: var(--t-fondo); }
+      .mono { font-variant-numeric: tabular-nums; letter-spacing: 0.03em; font-size: 13px; }
+
+      /* Píldoras de estado */
       .pill {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 3px 10px;
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 500;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 600;
         white-space: nowrap;
       }
-      .pill-yellow {
-        background: var(--accent-dim);
-        color: var(--accent);
-      }
-      .pill-blue {
-        background: var(--blue-dim);
-        color: var(--blue);
-      }
-      .pill-orange {
-        background: var(--orange-dim);
-        color: var(--orange);
-      }
-      .pill-green {
-        background: var(--green-dim);
-        color: var(--green);
-      }
-      .pill-red {
-        background: var(--red-dim);
-        color: var(--red);
-      }
-      .pill-gray {
-        background: rgba(255, 255, 255, 0.06);
-        color: var(--muted);
-      }
-      .dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        display: inline-block;
-        flex-shrink: 0;
-      }
-      .actions {
-        display: flex;
-        gap: 6px;
-      }
+      .pill i { font-size: 13px; }
+      .pill-yellow,
+      .pill-blue { background: var(--accent-dim); color: var(--t-acento); }
+      .pill-anil { background: color-mix(in srgb, var(--t-titulo) 9%, transparent); color: var(--t-titulo); }
+      .pill-orange { background: var(--orange-dim); color: var(--atencion); }
+      .pill-green { background: var(--green-dim); color: var(--ok); }
+      .pill-red { background: var(--red-dim); color: var(--error); }
+      .pill-gray { background: color-mix(in srgb, var(--t-texto) 7%, transparent); color: var(--muted); }
+      .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+      /* Botones de ícono: círculo */
+      .actions { display: flex; gap: 6px; }
       .icon-btn {
-        width: 30px;
-        height: 30px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 6px;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 999px;
         background: none;
-        border: 1px solid var(--border);
-        color: var(--muted);
+        border: 1px solid color-mix(in srgb, var(--t-titulo) 15%, transparent);
+        color: color-mix(in srgb, var(--t-texto) 55%, transparent);
         cursor: pointer;
-        font-size: 15px;
-        transition: all 0.15s;
+        font-size: 16px;
+        transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.15s;
       }
       .icon-btn:hover {
-        border-color: var(--border2);
-        color: var(--text);
-        background: var(--surface2);
+        border-color: color-mix(in srgb, var(--t-acento) 50%, transparent);
+        background: color-mix(in srgb, var(--t-acento) 10%, transparent);
+        color: var(--t-acento);
       }
-      .icon-btn.danger:hover {
-        color: var(--red);
-        border-color: rgba(226, 75, 74, 0.4);
+      .icon-btn:active { transform: scale(0.95); }
+      .icon-btn.danger {
+        border-color: color-mix(in srgb, var(--error) 30%, transparent);
         background: var(--red-dim);
+        color: var(--error);
       }
+      .icon-btn.danger:hover { background: color-mix(in srgb, var(--error) 18%, transparent); color: var(--error); }
+
       .tag-urgente {
         display: inline-flex;
         align-items: center;
         gap: 4px;
         font-size: 10px;
-        padding: 2px 7px;
-        border-radius: 4px;
-        background: var(--red-dim);
-        color: var(--red);
-        font-weight: 500;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--orange-dim);
+        color: var(--atencion);
         margin-left: 6px;
+        vertical-align: 1px;
       }
-      .empty-state {
-        text-align: center;
-        padding: 40px 20px;
-        color: var(--muted);
-      }
-      .empty-state i {
-        font-size: 36px;
-        opacity: 0.4;
-        display: block;
-        margin-bottom: 10px;
-      }
-      .search-wrap {
-        position: relative;
-      }
+      .empty-state { text-align: center; padding: 44px 20px; color: var(--muted); }
+      .empty-state i { font-size: 36px; opacity: 0.4; display: block; margin: 0 auto 10px; }
+      .loading { text-align: center; padding: 32px; color: var(--muted); font-size: 13px; }
+
+      /* Búsqueda y filtros */
+      .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .search-wrap { position: relative; }
       .search-wrap i {
         position: absolute;
-        left: 10px;
+        left: 16px;
         top: 50%;
         transform: translateY(-50%);
         color: var(--muted);
-        font-size: 16px;
+        font-size: 17px;
         pointer-events: none;
       }
-      .search-input {
-        background: var(--surface);
-        border: 1px solid var(--border2);
-        border-radius: var(--r);
-        color: var(--text);
-        font-family: var(--sans);
-        font-size: 13px;
-        padding: 8px 12px 8px 36px;
-        width: 260px;
-      }
-      .search-input:focus {
-        outline: none;
-        border-color: var(--accent);
-      }
+      .search-input,
       .select-filter {
-        background: var(--surface);
-        border: 1px solid var(--border2);
-        border-radius: var(--r);
-        color: var(--text);
-        font-size: 13px;
-        padding: 8px 12px;
-        font-family: var(--sans);
-      }
-      .select-filter:focus {
+        height: 42px;
+        background: var(--t-superficie);
+        border: 0;
+        border-radius: 999px;
+        box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05);
+        color: var(--t-texto);
+        font: 400 14px var(--sans);
         outline: none;
-        border-color: var(--accent);
+        transition: box-shadow 0.2s;
       }
-      .filter-bar {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
+      .search-input { padding: 0 18px 0 44px; width: 340px; max-width: 100%; }
+      .search-input::placeholder { color: var(--muted); }
+      .select-filter { padding: 0 16px; cursor: pointer; }
+      .search-input:focus,
+      .select-filter:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--t-acento) 45%, transparent); }
       .filter-btn {
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 12px;
-        border: 1px solid var(--border);
-        background: none;
-        color: var(--muted);
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 999px;
+        font: 500 13px var(--sans);
+        border: 0;
+        background: var(--t-superficie);
+        box-shadow: inset 0 0 0 1px var(--border2);
+        color: var(--t-texto);
         cursor: pointer;
-        font-family: var(--sans);
-        transition: all 0.15s;
+        transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.15s;
       }
-      .filter-btn.active {
-        background: var(--accent-dim);
-        color: var(--accent);
-        border-color: rgba(232, 197, 71, 0.3);
-      }
+      .filter-btn:hover { background: var(--t-fondo); }
+      .filter-btn:active { transform: scale(0.95); }
+      .filter-btn.active { background: var(--t-principal); color: #fff; box-shadow: none; }
+
+      /* Avisos: abajo a la derecha, 6 s con barra de progreso */
       .toast {
         position: fixed;
         bottom: 24px;
         right: 24px;
-        background: var(--surface);
-        border: 1px solid var(--border2);
-        border-radius: var(--r);
-        padding: 12px 18px;
-        font-size: 13px;
         z-index: 999;
         display: flex;
         align-items: center;
         gap: 10px;
-        transform: translateY(80px);
+        max-width: min(380px, calc(100vw - 32px));
+        padding: 14px 18px 16px;
+        border-radius: 16px;
+        background: #16a34a;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        overflow: hidden;
+        box-shadow: 0 16px 36px -12px rgb(0 0 0 / 0.4);
         opacity: 0;
-        transition: all 0.3s;
+        transform: translateY(16px) scale(0.96);
+        filter: blur(6px);
+        pointer-events: none;
+        transition: opacity 0.18s ease-in, transform 0.18s ease-in, filter 0.18s ease-in;
       }
+      .toast i { font-size: 18px; flex-shrink: 0; }
+      .toast.error { background: #dc2626; }
+      .toast.info { background: var(--anil-claro); }
+      :root[data-tema='oscuro'] .toast.info { background: #0369a1; }
       .toast.show {
-        transform: translateY(0);
         opacity: 1;
+        transform: none;
+        filter: none;
+        pointer-events: auto;
+        transition: opacity 0.3s var(--ease-suave), transform 0.3s var(--ease-suave), filter 0.3s var(--ease-suave);
       }
-      .toast.success {
-        border-left: 3px solid var(--green);
+      .toast::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 100%;
+        background: rgb(255 255 255 / 0.5);
+        transform-origin: left;
+        transform: scaleX(0);
       }
-      .toast.error {
-        border-left: 3px solid var(--red);
-      }
+      .toast.show::after { animation: progreso 6s linear forwards; }
+      @keyframes progreso { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
       /* ── NOVEDADES ── */
-      .novedades-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
+      .novedades-list { display: flex; flex-direction: column; gap: 10px; }
       .novedad-card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--r);
-        padding: 14px 16px;
+        padding: 16px 18px;
         display: grid;
         grid-template-columns: auto 1fr auto;
         gap: 14px;
         align-items: start;
         transition: opacity 0.3s;
       }
-      .novedad-card.leida {
-        opacity: 0.45;
-      }
-      .novedad-card.alerta {
-        border-left: 3px solid var(--red);
-      }
-      .novedad-card.seguimiento {
-        border-left: 3px solid var(--orange);
-      }
-      .novedad-card.info {
-        border-left: 3px solid var(--blue);
-      }
-      .novedad-card.ok {
-        border-left: 3px solid var(--green);
-      }
+      .novedad-card.leida .nov-title { color: var(--muted); font-weight: 500; }
+      .novedad-card.leida .nov-icon { opacity: 0.6; }
+      .novedad-card.leida { box-shadow: 0 0 0 1px var(--border); background: color-mix(in srgb, var(--t-superficie) 60%, var(--t-fondo)); }
       .nov-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        font-size: 19px;
       }
-      .nov-icon.alerta {
-        background: var(--red-dim);
-        color: var(--red);
-      }
-      .nov-icon.seguimiento {
-        background: var(--orange-dim);
-        color: var(--orange);
-      }
-      .nov-icon.info {
-        background: var(--blue-dim);
-        color: var(--blue);
-      }
-      .nov-icon.ok {
-        background: var(--green-dim);
-        color: var(--green);
-      }
+      .nov-icon.alerta { background: var(--red-dim); color: var(--error); }
+      .nov-icon.seguimiento { background: var(--orange-dim); color: var(--atencion); }
+      .nov-icon.info { background: var(--accent-dim); color: var(--t-acento); }
+      .nov-icon.ok { background: var(--green-dim); color: var(--ok); }
       .nov-title {
-        font-size: 13px;
-        font-weight: 500;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--t-titulo);
         margin-bottom: 3px;
         display: flex;
         align-items: center;
         gap: 8px;
       }
-      .nov-unread {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent);
-        display: inline-block;
-      }
-      .nov-detail {
-        font-size: 12px;
-        color: var(--muted);
-        line-height: 1.5;
-      }
-      .nov-time {
-        font-size: 11px;
-        font-family: var(--mono);
-        color: var(--muted);
-        white-space: nowrap;
-      }
+      .nov-unread { width: 8px; height: 8px; border-radius: 50%; background: var(--t-acento); display: inline-block; }
+      .nov-detail { font-size: 13px; color: var(--muted); line-height: 1.55; }
+      .nov-time { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-      /* ── MODAL ── */
+      /* ── VENTANAS ── entran creciendo de desenfocadas a nítidas; salen más rápido */
       .overlay {
-        display: none;
+        display: flex;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.75);
-        z-index: 200;
+        z-index: 300;
         align-items: center;
         justify-content: center;
         overflow-y: auto;
         padding: 20px;
+        background: color-mix(in srgb, var(--noche) 60%, transparent);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.18s ease-in, visibility 0s linear 0.18s;
       }
       .overlay.open {
-        display: flex;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.3s var(--ease-suave), visibility 0s;
       }
       .modal {
-        background: var(--surface);
-        border: 1px solid var(--border2);
-        border-radius: 12px;
+        background: var(--t-superficie);
+        border-radius: 16px;
         width: 700px;
         max-width: 100%;
         max-height: 90vh;
+        max-height: 90dvh;
         margin: auto;
         display: flex;
         flex-direction: column;
+        box-shadow: 0 0 0 1px var(--border), 0 28px 60px -24px rgb(var(--sombra-tinte) / 0.55);
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+        filter: blur(6px);
+        transition: opacity 0.18s ease-in, transform 0.18s ease-in, filter 0.18s ease-in;
       }
-      .modal-sm {
-        width: 500px;
+      .overlay.open .modal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: opacity 0.35s var(--ease-suave), transform 0.35s var(--ease-suave), filter 0.35s var(--ease-suave);
       }
+      .modal-sm { width: 500px; }
+      .modal-xs { width: 400px; }
       .modal-head {
-        padding: 20px 24px 16px;
+        padding: 20px 20px 16px 24px;
         border-bottom: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
         flex-shrink: 0;
       }
       .modal-title {
-        font-size: 15px;
+        font-size: 18px;
         font-weight: 600;
+        color: var(--t-titulo);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
       }
       .modal-body {
-        padding: 20px 24px;
+        padding: 22px 24px;
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -854,361 +724,318 @@
         flex: 1;
       }
       .modal-foot {
-        padding: 14px 24px;
+        padding: 16px 24px;
         border-top: 1px solid var(--border);
         display: flex;
         justify-content: flex-end;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 10px;
         flex-shrink: 0;
       }
-      .form-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
+      .modal.temblor { animation: temblor 0.45s var(--ease-suave); }
+      @keyframes temblor {
+        20% { transform: translateX(-8px); }
+        40% { transform: translateX(7px); }
+        60% { transform: translateX(-5px); }
+        80% { transform: translateX(3px); }
       }
-      .fg {
+      .confirmar-texto { font-size: 14px; line-height: 1.6; color: var(--t-texto); }
+
+      /* Formularios */
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .fg { display: flex; flex-direction: column; gap: 7px; }
+      .fg.full { grid-column: 1 / -1; }
+      .fg label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--t-titulo) 70%, transparent);
         display: flex;
-        flex-direction: column;
+        align-items: center;
         gap: 6px;
       }
-      .fg.full {
-        grid-column: 1/-1;
-      }
-      .fg label {
-        font-size: 11px;
-        font-family: var(--mono);
-        color: var(--muted);
-        letter-spacing: 0.05em;
-      }
+      .fg label i { font-size: 13px; }
       .fg input,
       .fg select,
       .fg textarea {
-        background: var(--bg);
-        border: 1px solid var(--border2);
-        border-radius: 6px;
-        color: var(--text);
-        font-family: var(--sans);
-        font-size: 13px;
-        padding: 8px 12px;
+        height: 42px;
         width: 100%;
-        transition: border-color 0.15s;
+        background: var(--t-superficie);
+        border: 1px solid var(--border2);
+        border-radius: 12px;
+        color: var(--t-texto);
+        font: 400 14px var(--sans);
+        padding: 0 12px;
+        outline: none;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+        transition: border-color 0.2s, box-shadow 0.2s;
       }
-      .fg select option {
-        background: #1a1a1a;
-      }
+      .fg textarea { height: auto; min-height: 80px; padding: 10px 12px; resize: vertical; line-height: 1.5; }
+      .fg input::placeholder,
+      .fg textarea::placeholder { color: color-mix(in srgb, var(--t-texto) 50%, var(--t-superficie)); }
+      .fg select option { background: var(--t-superficie); color: var(--t-texto); }
       .fg input:focus,
       .fg select:focus,
       .fg textarea:focus {
-        outline: none;
-        border-color: var(--accent);
+        border-color: var(--t-acento);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--t-acento) 15%, transparent);
       }
-      .fg textarea {
-        resize: vertical;
-        min-height: 70px;
-      }
-      .section-divider {
-        font-size: 11px;
-        font-family: var(--mono);
-        color: var(--accent);
-        letter-spacing: 0.08em;
-        border-bottom: 1px solid var(--border);
-        padding-bottom: 6px;
-        margin-top: 4px;
-      }
-
-      /* ── DETALLE ── */
-      .detail-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+      .ayuda { font-size: 12px; color: var(--muted); line-height: 1.5; }
+      .fg.con-error input,
+      .fg.con-error select,
+      .fg.con-error textarea { border-color: var(--error); }
+      .fg.con-error input:focus,
+      .fg.con-error select:focus,
+      .fg.con-error textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--error) 15%, transparent); }
+      .msj-error { font-size: 12px; color: var(--error); line-height: 1.4; }
+      .nota-alerta {
+        display: flex;
         gap: 10px;
-      }
-      .detail-field {
-        background: var(--surface2);
-        border-radius: 6px;
-        padding: 10px 14px;
-      }
-      .detail-field.full {
-        grid-column: 1/-1;
-      }
-      .detail-field-label {
-        font-size: 10px;
-        font-family: var(--mono);
-        color: var(--muted);
-        letter-spacing: 0.06em;
-        margin-bottom: 4px;
-      }
-      .detail-field-val {
-        font-size: 13px;
-        font-weight: 500;
-        line-height: 1.4;
-      }
-      .timeline {
-        display: flex;
-        flex-direction: column;
-      }
-      .tl-item {
-        display: grid;
-        grid-template-columns: 24px 1fr;
-        gap: 12px;
-        padding-bottom: 16px;
-      }
-      .tl-item:last-child {
-        padding-bottom: 0;
-      }
-      .tl-dot-wrap {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .tl-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        flex-shrink: 0;
-        margin-top: 3px;
-      }
-      .tl-line {
-        flex: 1;
-        width: 1px;
-        background: var(--border);
-        margin-top: 4px;
-        min-height: 16px;
-      }
-      .tl-text {
+        align-items: flex-start;
         font-size: 13px;
         line-height: 1.5;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--red-dim);
+        color: var(--error);
       }
-      .tl-time {
+      .nota-alerta i { font-size: 17px; margin-top: 1px; }
+      .section-divider {
         font-size: 11px;
-        font-family: var(--mono);
-        color: var(--muted);
-        margin-top: 2px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--t-acento);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 8px;
+        margin-top: 6px;
       }
+      .section-divider:first-child { margin-top: 0; }
+
+      /* ── DETALLE ── */
+      .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
+      .detail-field { padding: 12px 0; border-bottom: 1px solid var(--border); min-width: 0; }
+      .detail-field.full { grid-column: 1 / -1; }
+      .detail-field-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--t-titulo) 60%, transparent);
+        margin-bottom: 5px;
+      }
+      .detail-field-val { font-size: 14px; font-weight: 500; line-height: 1.45; }
+      .timeline { display: flex; flex-direction: column; }
+      .tl-item { display: grid; grid-template-columns: 24px 1fr; gap: 12px; padding-bottom: 16px; }
+      .tl-item:last-child { padding-bottom: 0; }
+      .tl-dot-wrap { display: flex; flex-direction: column; align-items: center; }
+      .tl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+      .tl-line { flex: 1; width: 1px; background: var(--border2); margin-top: 4px; min-height: 16px; }
+      .tl-text { font-size: 14px; line-height: 1.5; }
+      .tl-time { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
       /* ── CALENDARIO ── */
-      @media (max-width: 900px) {
-        #cal-layout {
-          grid-template-columns: 1fr !important;
-        }
-      }
-      /* Centrar el bloque del calendario dentro de la página */
-      #page-calendario {
-        align-items: center;
-      }
-      #page-calendario > .page-header {
-        width: 100%;
-        max-width: 980px;
-      }
-      #cal-layout {
-        display: grid;
-        grid-template-columns: 1fr 300px;
-        justify-content: center;
-        max-width: 980px;
-        margin: 0 auto;
-        width: 100%;
-        align-items: start;
-        gap: 16px;
-      }
-      @media (max-width: 540px) {
-        #cal-grid > div[onclick] {
-          min-height: 38px !important;
-        }
-      }
-      .loading {
-        text-align: center;
-        padding: 30px;
-        color: var(--muted);
-        font-family: var(--mono);
-        font-size: 12px;
-      }
+      #cal-layout { display: grid; grid-template-columns: 1fr 320px; align-items: start; gap: 16px; }
+      @media (max-width: 900px) { #cal-layout { grid-template-columns: 1fr !important; } }
 
       /* ── STOCK ── */
-      .stock-categoria {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--r);
-        overflow: hidden;
-      }
+      .stock-categoria { overflow: hidden; }
       .stock-cat-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 16px;
+        gap: 12px;
+        padding: 14px 18px;
         cursor: pointer;
         user-select: none;
-        transition: background 0.15s;
-        border-left: 3px solid var(--accent);
+        transition: background 0.2s;
       }
-      .stock-cat-header:hover {
-        background: var(--surface2);
-      }
-      .stock-cat-header-left {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .stock-cat-name {
-        font-size: 14px;
-        font-weight: 600;
-        text-transform: uppercase;
-      }
-      .stock-cat-count {
-        font-size: 11px;
-        font-family: var(--mono);
-        color: var(--muted);
-      }
-      .stock-cat-chevron {
-        transition: transform 0.2s;
-        color: var(--muted);
-        font-size: 16px;
-      }
-      .stock-cat-chevron.open {
-        transform: rotate(90deg);
-      }
-      .stock-items {
-        display: none;
-        padding: 0 0 8px 0;
-        border-top: 1px solid var(--border);
-      }
-      .stock-items.open {
-        display: block;
-      }
+      .stock-cat-header:hover { background: var(--t-fondo); }
+      .stock-cat-header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+      .stock-cat-name { font-size: 14px; font-weight: 600; color: var(--t-titulo); text-transform: uppercase; letter-spacing: 0.03em; }
+      .stock-cat-count { font-size: 12px; color: var(--muted); }
+      .stock-cat-chevron { transition: transform 0.3s var(--ease-suave); color: var(--muted); font-size: 17px; }
+      .stock-cat-chevron.open { transform: rotate(90deg); }
+      .stock-items { display: none; padding: 0 0 8px; border-top: 1px solid var(--border); }
+      .stock-items.open { display: block; animation: aparecer 0.35s var(--ease-suave) both; }
       .stock-item-row {
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 8px 16px 8px 32px;
-        border-bottom: 1px solid var(--border);
-        font-size: 13px;
+        padding: 10px 18px 10px 34px;
+        border-bottom: 1px solid color-mix(in srgb, var(--t-titulo) 6%, transparent);
+        font-size: 13.5px;
         flex-wrap: wrap;
+        transition: background 0.2s;
       }
-      .stock-item-row:last-child {
-        border-bottom: none;
-      }
-      .stock-item-color-dot {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        flex-shrink: 0;
-        border: 1px solid rgba(255,255,255,0.2);
-      }
-      .stock-item-name {
-        flex: 1;
-        min-width: 120px;
-        text-transform: uppercase;
-      }
-      .stock-item-qty {
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--accent);
-        white-space: nowrap;
-      }
-      .stock-item-qty.low-stock {
-        color: var(--red);
-        font-weight: 600;
-      }
+      .stock-item-row:hover { background: var(--t-fondo); }
+      .stock-item-row:last-child { border-bottom: none; }
+      .stock-item-color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+      .stock-item-name { flex: 1; min-width: 120px; text-transform: uppercase; font-weight: 500; }
+      .stock-item-qty { font-size: 13px; font-weight: 600; color: var(--t-acento); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .stock-item-qty.low-stock { color: var(--error); }
       .stock-item-notas {
-        font-size: 11px;
+        font-size: 12px;
         color: var(--muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 140px;
+        max-width: 160px;
         text-transform: uppercase;
       }
       .stock-add-item {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 16px 4px 32px;
-        font-size: 12px;
-        color: var(--muted);
-        cursor: pointer;
-        transition: color 0.15s;
-      }
-      .stock-add-item:hover {
-        color: var(--accent);
-      }
-      .btn-stock-add {
-        padding: 4px 9px;
-        border-radius: 5px;
-        font-size: 11px;
-        border: 1px solid rgba(76,175,125,0.35);
-        background: var(--green-dim);
-        color: var(--green);
-        cursor: pointer;
-        font-family: var(--sans);
-        font-weight: 600;
-        transition: all 0.15s;
-        white-space: nowrap;
-      }
-      .btn-stock-add:hover { background: rgba(76,175,125,0.18); }
-      .btn-stock-sub {
-        padding: 4px 9px;
-        border-radius: 5px;
-        font-size: 11px;
-        border: 1px solid rgba(226,75,74,0.35);
-        background: var(--red-dim);
-        color: var(--red);
-        cursor: pointer;
-        font-family: var(--sans);
-        font-weight: 600;
-        transition: all 0.15s;
-        white-space: nowrap;
-      }
-      .btn-stock-sub:hover { background: rgba(226,75,74,0.18); }
-      .stock-order-btns {
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-      }
-      .stock-order-btn {
-        width: 20px;
-        height: 18px;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        border-radius: 3px;
+        gap: 8px;
+        margin: 8px 18px 2px 30px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--t-acento);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .stock-add-item:hover { background: var(--accent-dim); }
+      .btn-stock-add,
+      .btn-stock-sub {
+        height: 28px;
+        padding: 0 11px;
+        border-radius: 999px;
+        font: 600 12px var(--sans);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 0.2s, transform 0.15s;
+      }
+      .btn-stock-add:active,
+      .btn-stock-sub:active { transform: scale(0.95); }
+      .btn-stock-add { border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); background: var(--green-dim); color: var(--ok); }
+      .btn-stock-add:hover { background: color-mix(in srgb, var(--ok) 18%, transparent); }
+      .btn-stock-sub { border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); background: var(--red-dim); color: var(--error); }
+      .btn-stock-sub:hover { background: color-mix(in srgb, var(--error) 18%, transparent); }
+      .stock-order-btns { display: flex; gap: 4px; }
+      .stock-order-btn {
+        width: 32px;
+        height: 32px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 999px;
         background: none;
-        border: 1px solid var(--border);
+        border: 1px solid color-mix(in srgb, var(--t-titulo) 15%, transparent);
         color: var(--muted);
         cursor: pointer;
-        font-size: 10px;
-        transition: all 0.15s;
-        line-height: 1;
+        font-size: 15px;
+        transition: border-color 0.2s, color 0.2s, background 0.2s;
       }
-      .stock-order-btn:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-        background: var(--accent-dim);
+      .stock-order-btn:hover:not(:disabled) { border-color: var(--t-acento); color: var(--t-acento); background: var(--accent-dim); }
+      .stock-order-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+      .stock-log-table { width: 100%; border-collapse: collapse; min-width: 0; font-size: 13px; }
+      .stock-log-table th { padding: 10px 12px; }
+      .stock-log-table td { padding: 10px 12px; font-size: 13px; }
+      .stock-log-ingreso { color: var(--ok); font-weight: 600; }
+      .stock-log-retiro { color: var(--error); font-weight: 600; }
+
+      /* Selectores de color (stock y calendario) */
+      .item-color-picker,
+      #ev-color-picker { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+      .item-color-btn,
+      .ev-color-btn {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50% !important;
+        border: 0 !important;
+        cursor: pointer;
+        transition: box-shadow 0.2s, transform 0.15s;
       }
-      .stock-order-btn:disabled {
-        opacity: 0.25;
-        cursor: not-allowed;
+      .item-color-btn:active,
+      .ev-color-btn:active { transform: scale(0.92); }
+      .item-color-btn.selected,
+      .ev-color-btn.active { box-shadow: 0 0 0 3px var(--t-superficie), 0 0 0 5px var(--t-titulo); }
+
+      /* ── CELULAR ── */
+      @media (max-width: 768px) {
+        .menu-btn { display: grid; }
+        .app { grid-template-columns: 1fr; }
+        .topbar { padding: 0 16px; gap: 10px; }
+        .sidebar {
+          position: fixed;
+          top: 64px;
+          left: 0;
+          bottom: 0;
+          z-index: 220;
+          transform: translateX(-100%);
+          transition: transform 0.3s var(--ease-suave);
+          box-shadow: 16px 0 36px -12px rgb(0 0 0 / 0.4);
+        }
+        .sidebar.open { transform: none; }
+        .main { padding: 20px 16px 40px; }
+        .page-title { font-size: 24px; }
+        .page-header { align-items: flex-start; }
+        .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .stat-card { padding: 16px; }
+        .stat-val { font-size: 28px; }
+        .form-grid,
+        .detail-grid { grid-template-columns: 1fr !important; }
+        .modal { width: 100% !important; max-height: calc(100dvh - 24px); }
+        .overlay { padding: 12px; }
+        .filter-bar { align-items: stretch; }
+        .search-wrap,
+        .search-input,
+        .select-filter { width: 100%; }
       }
-      .stock-log-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 12px;
+      /* Vehículos en celular: cada fila se lee como una tarjeta */
+      @media (max-width: 768px) {
+        table:has(.filas-tarjeta) { min-width: 0; }
+        table:has(.filas-tarjeta) thead { display: none; }
+        .filas-tarjeta { display: block; }
+        .filas-tarjeta tr {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px 16px;
+          padding: 16px;
+          border-top: 1px solid var(--border);
+        }
+        .filas-tarjeta tr:first-child { border-top: 0; }
+        .filas-tarjeta td { display: block; padding: 0; border: 0; min-width: 0; }
+        .filas-tarjeta td[data-label]::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: color-mix(in srgb, var(--t-titulo) 62%, transparent);
+          margin-bottom: 3px;
+        }
+        .filas-tarjeta td:first-child,
+        .filas-tarjeta td:last-child,
+        .filas-tarjeta td[colspan] { grid-column: 1 / -1; }
+        .filas-tarjeta td:first-child { font-size: 15px; }
+        .filas-tarjeta td:last-child .actions { justify-content: flex-end; padding-top: 4px; }
+        .filas-tarjeta tr:hover td { background: none; }
       }
-      .stock-log-table th {
-        font-size: 10px;
-        padding: 8px 12px;
-        min-width: unset;
+      @media (max-width: 540px) {
+        .topbar-subtitle,
+        .interruptor span { display: none; }
+        .interruptor { width: 38px; padding: 0; justify-content: center; }
+        .page-header > .btn,
+        .page-header > div:last-child:not(:first-child) { width: 100%; }
+        .page-header > div:last-child:not(:first-child) .btn { flex: 1; }
+        .page-header > .btn { width: 100%; }
+        .novedad-card { grid-template-columns: auto 1fr; }
+        .novedad-card > :last-child { grid-column: 1 / -1; }
+        .modal-foot .btn { flex: 1 1 auto; }
+        .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+        #cal-grid > div > div[onclick] { min-height: 40px !important; }
       }
-      .stock-log-table td {
-        padding: 9px 12px;
-        font-size: 12px;
+
+      /* Cambio de tema con fundido de toda la pantalla */
+      ::view-transition-old(root),
+      ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: ease-in-out; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
       }
-      .stock-log-ingreso { color: var(--green); font-weight: 600; }
-      .stock-log-retiro  { color: var(--red);   font-weight: 600; }
-      .modal-xs { width: 380px; }
-      .item-color-picker { display:flex; gap:8px; flex-wrap:wrap; margin-top:2px; }
-      .item-color-btn {
-        width:28px; height:28px; border-radius:50%; cursor:pointer;
-        border: 3px solid transparent; transition: border-color 0.15s;
-      }
-      .item-color-btn.selected { border-color: white !important; }
     </style>
   </head>
   <body>
@@ -1216,10 +1043,19 @@
       <div class="topbar">
         <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menú"><i class="ti ti-menu-2"></i></button>
         <div class="topbar-brand">
-          <div class="logo">DakarCar Design</div>
-          <span class="topbar-subtitle">Chapería &amp; Pintura</span>
+          <div class="logo">DAKAR <span>CAR</span></div>
+          <span class="topbar-subtitle">Chapería y pintura</span>
         </div>
         <div class="topbar-right">
+          <button
+            class="interruptor"
+            id="tema-btn"
+            onclick="alternarTema()"
+            title="Cambiar modo claro / oscuro"
+            aria-label="Cambiar modo claro / oscuro"
+          >
+            <i class="ti ti-moon" id="tema-icono"></i> <span id="tema-texto">Modo oscuro</span>
+          </button>
           <button
             class="notif-btn"
             onclick="goPage('novedades')"
@@ -1262,6 +1098,7 @@
         <div class="nav-item" data-page="stock" onclick="goPage('stock')">
           <i class="ti ti-package"></i> Stock de materiales
         </div>
+        <div class="sidebar-pie">DakarCar · Taller</div>
       </nav>
       <div class="mobile-overlay" id="mobile-overlay"></div>
 
@@ -1345,8 +1182,8 @@
               <div class="page-title">Vehículos</div>
               <div class="page-sub">Registro completo de unidades</div>
             </div>
-            <button class="btn btn-primary" onclick="openModalVeh()">
-              <i class="ti ti-plus"></i> Nuevo vehículo
+            <button class="btn btn-primary btn-agregar" onclick="openModalVeh()" aria-label="Agregar vehículo">
+              Agregar <span class="circ" aria-hidden="true"><span class="punto"></span><i class="ti ti-plus mas"></i></span>
             </button>
           </div>
           <div class="filter-bar">
@@ -1354,7 +1191,7 @@
               <i class="ti ti-search"></i
               ><input
                 class="search-input"
-                placeholder="Buscar patente, modelo, cliente..."
+                placeholder="Buscar patente o nro. de siniestro"
                 id="veh-search"
                 oninput="debounceVeh()"
               />
@@ -1380,15 +1217,16 @@
                     <th>PATENTE</th>
                     <th>VEHÍCULO</th>
                     <th>FECHA DE PAGO</th>
-                    <th>ASEGURADORA</th>
+                    <th>COMPAÑÍA CLIENTE</th>
+                    <th>COMPAÑÍA TERCERO</th>
                     <th>ESTADO</th>
                     <th>DÍAS</th>
                     <th>ACCIONES</th>
                   </tr>
                 </thead>
-                <tbody id="veh-tbody">
+                <tbody id="veh-tbody" class="filas-tarjeta">
                   <tr>
-                    <td colspan="7" class="loading">Cargando...</td>
+                    <td colspan="8" class="loading">Cargando...</td>
                   </tr>
                 </tbody>
               </table>
@@ -1402,8 +1240,8 @@
               <div class="page-title">Clientes</div>
               <div class="page-sub">Base de clientes del taller</div>
             </div>
-            <button class="btn btn-primary" onclick="openModalCliente()">
-              <i class="ti ti-plus"></i> Nuevo cliente
+            <button class="btn btn-primary btn-agregar" onclick="openModalCliente()" aria-label="Agregar cliente">
+              Agregar <span class="circ" aria-hidden="true"><span class="punto"></span><i class="ti ti-plus mas"></i></span>
             </button>
           </div>
           <div class="card">
@@ -1495,8 +1333,8 @@
               <div class="page-title">Calendario</div>
               <div class="page-sub">Agenda y recordatorios del taller</div>
             </div>
-            <button class="btn btn-primary" onclick="openModalEvento()">
-              <i class="ti ti-plus"></i> Nuevo evento
+            <button class="btn btn-primary btn-agregar" onclick="openModalEvento()" aria-label="Agregar evento">
+              Agregar <span class="circ" aria-hidden="true"><span class="punto"></span><i class="ti ti-plus mas"></i></span>
             </button>
           </div>
           <div style="display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start" id="cal-layout">
@@ -1526,8 +1364,8 @@
               <button class="btn btn-ghost" onclick="openStockLog()">
                 <i class="ti ti-history"></i> Ver historial
               </button>
-              <button class="btn btn-primary" onclick="openModalStockCategoria()">
-                <i class="ti ti-plus"></i> Nueva categoría
+              <button class="btn btn-primary btn-agregar" onclick="openModalStockCategoria()">
+                Agregar categoría <span class="circ" aria-hidden="true"><span class="punto"></span><i class="ti ti-plus mas"></i></span>
               </button>
             </div>
           </div>
@@ -1584,8 +1422,12 @@
           <div class="section-divider">DATOS DEL SINIESTRO</div>
           <div class="form-grid">
             <div class="fg">
-              <label>ASEGURADORA</label
+              <label>COMPAÑÍA CLIENTE</label
               ><input id="vf-aseguradora" placeholder="Federación Patronal" />
+            </div>
+            <div class="fg">
+              <label>COMPAÑÍA TERCERO</label
+              ><input id="vf-aseguradora-tercero" placeholder="La Segunda" />
             </div>
             <div class="fg">
               <label>NRO. SINIESTRO / PÓLIZA</label
@@ -1699,8 +1541,8 @@
         <div class="modal-body" id="det-body"></div>
         <div class="modal-foot">
           <button class="btn btn-ghost" onclick="closeModal('modal-detalle')">Cerrar</button>
-          <button class="btn btn-ghost" style="color:var(--red);border-color:rgba(226,75,74,0.3)" id="det-del-btn">
-            <i class="ti ti-trash"></i> Eliminar vehículo
+          <button class="btn btn-danger" id="det-del-btn">
+            <i class="ti ti-trash"></i> Eliminar
           </button>
           <button class="btn btn-primary" id="det-nov-btn">
             <i class="ti ti-plus"></i> Agregar novedad
@@ -1718,7 +1560,7 @@
         <div class="modal-body">
           <div class="fg full">
             <label>Ruta guardada</label>
-            <div id="doc-folder-path" style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);min-height:56px;word-break:break-all;color:var(--text)">—</div>
+            <div id="doc-folder-path" style="padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);min-height:56px;word-break:break-all;color:var(--text)">—</div>
           </div>
           <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.4">
             Esta ruta se usa para abrir la carpeta de documentación local del siniestro.
@@ -1760,7 +1602,7 @@
             <label>TÍTULO DE LA NOVEDAD *</label>
             <input id="nf-titulo" placeholder="Ej: Llamamos a Federación Patronal" />
           </div>
-          <div id="nf-titulo-auto" style="display:none;font-size:11px;color:var(--muted);font-family:var(--mono);padding:6px 10px;background:var(--surface2);border-radius:6px;border:1px solid var(--border)">
+          <div id="nf-titulo-auto" style="display:none;font-size:11px;color:var(--muted);font-family:var(--mono);padding:6px 10px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
             <i class="ti ti-tag" style="font-size:11px"></i> Título automático: <span id="nf-titulo-preview" style="color:var(--accent)"></span>
           </div>
           <div class="fg">
@@ -1773,13 +1615,14 @@
           </div>
           <!-- Recordatorio para todos los tipos -->
           <div class="fg" id="nf-recordatorio-wrap">
-            <label>⏰ RECORDATORIO — ¿CUÁNDO QUERÉS QUE SALTE?</label>
+            <label><i class="ti ti-alarm"></i> RECORDATORIO</label>
             <input id="nf-recordatorio-fecha" type="date" />
-            <div style="font-size:11px;color:var(--muted);margin-top:4px">Opcional. Si dejás vacío no se agenda recordatorio.</div>
+            <div class="ayuda">Opcional. Si lo deja vacío, no se agenda ningún recordatorio.</div>
           </div>
           <div id="nf-alerta-opciones" style="display:none">
-            <div style="font-size:11px;color:var(--red);font-family:var(--mono);padding:6px 10px;background:var(--red-dim);border-radius:6px;border:1px solid rgba(226,75,74,0.25)">
-              🔴 Esta novedad aparecerá siempre en el Dashboard como alerta activa, incluso si aún no llegó la fecha del recordatorio.
+            <div class="nota-alerta">
+              <i class="ti ti-alert-circle"></i>
+              <span>Esta novedad aparecerá siempre en el Dashboard como alerta activa, aunque todavía no haya llegado la fecha del recordatorio.</span>
             </div>
           </div>
         </div>
@@ -1821,11 +1664,11 @@
           <div class="fg">
             <label>COLOR</label>
             <div id="ev-color-picker" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px">
-              <button type="button" class="ev-color-btn active" data-color="accent" style="width:28px;height:28px;border-radius:50%;background:var(--accent);border:3px solid white;cursor:pointer" onclick="selectEvColor('accent', this)"></button>
-              <button type="button" class="ev-color-btn" data-color="blue" style="width:28px;height:28px;border-radius:50%;background:var(--blue);border:3px solid transparent;cursor:pointer" onclick="selectEvColor('blue', this)"></button>
-              <button type="button" class="ev-color-btn" data-color="green" style="width:28px;height:28px;border-radius:50%;background:var(--green);border:3px solid transparent;cursor:pointer" onclick="selectEvColor('green', this)"></button>
-              <button type="button" class="ev-color-btn" data-color="red" style="width:28px;height:28px;border-radius:50%;background:var(--red);border:3px solid transparent;cursor:pointer" onclick="selectEvColor('red', this)"></button>
-              <button type="button" class="ev-color-btn" data-color="orange" style="width:28px;height:28px;border-radius:50%;background:var(--orange);border:3px solid transparent;cursor:pointer" onclick="selectEvColor('orange', this)"></button>
+              <button type="button" class="ev-color-btn active" data-color="accent" style="background:#0ea5e9" title="Celeste" aria-label="Celeste" onclick="selectEvColor('accent', this)"></button>
+              <button type="button" class="ev-color-btn" data-color="blue" style="background:#3b5bdb" title="Añil" aria-label="Añil" onclick="selectEvColor('blue', this)"></button>
+              <button type="button" class="ev-color-btn" data-color="green" style="background:#16a34a" title="Verde" aria-label="Verde" onclick="selectEvColor('green', this)"></button>
+              <button type="button" class="ev-color-btn" data-color="red" style="background:#dc2626" title="Rojo" aria-label="Rojo" onclick="selectEvColor('red', this)"></button>
+              <button type="button" class="ev-color-btn" data-color="orange" style="background:#fa623c" title="Naranja" aria-label="Naranja" onclick="selectEvColor('orange', this)"></button>
             </div>
           </div>
         </div>
@@ -1887,11 +1730,11 @@
           <div class="fg">
             <label>COLOR DEL ÍTEM</label>
             <div class="item-color-picker" id="sitem-color-picker">
-              <button type="button" class="item-color-btn selected" data-color="accent" style="background:var(--accent)" onclick="selectItemColor('accent',this)"></button>
-              <button type="button" class="item-color-btn" data-color="blue"   style="background:var(--blue)"   onclick="selectItemColor('blue',this)"></button>
-              <button type="button" class="item-color-btn" data-color="green"  style="background:var(--green)"  onclick="selectItemColor('green',this)"></button>
-              <button type="button" class="item-color-btn" data-color="red"    style="background:var(--red)"    onclick="selectItemColor('red',this)"></button>
-              <button type="button" class="item-color-btn" data-color="orange" style="background:var(--orange)" onclick="selectItemColor('orange',this)"></button>
+              <button type="button" class="item-color-btn selected" data-color="accent" style="background:#0ea5e9" title="Celeste" aria-label="Celeste" onclick="selectItemColor('accent',this)"></button>
+              <button type="button" class="item-color-btn" data-color="blue" style="background:#3b5bdb" title="Añil" aria-label="Añil" onclick="selectItemColor('blue',this)"></button>
+              <button type="button" class="item-color-btn" data-color="green" style="background:#16a34a" title="Verde" aria-label="Verde" onclick="selectItemColor('green',this)"></button>
+              <button type="button" class="item-color-btn" data-color="red" style="background:#dc2626" title="Rojo" aria-label="Rojo" onclick="selectItemColor('red',this)"></button>
+              <button type="button" class="item-color-btn" data-color="orange" style="background:#fa623c" title="Naranja" aria-label="Naranja" onclick="selectItemColor('orange',this)"></button>
             </div>
           </div>
         </div>
@@ -1945,7 +1788,7 @@
         </div>
         <div class="modal-foot">
           <button class="btn btn-ghost" onclick="closeModal('modal-stock-retirar')">Cancelar</button>
-          <button class="btn btn-primary" style="background:var(--red);color:#fff" onclick="confirmRetirar()"><i class="ti ti-minus"></i> Confirmar retiro</button>
+          <button class="btn btn-primary" onclick="confirmRetirar()"><i class="ti ti-minus"></i> Confirmar retiro</button>
         </div>
       </div>
     </div>
@@ -1962,12 +1805,29 @@
         </div>
         <div class="modal-foot">
           <button class="btn btn-ghost" onclick="closeModal('modal-stock-log')">Cerrar</button>
-          <button class="btn btn-ghost" style="color:var(--red)" onclick="clearStockLog()"><i class="ti ti-trash"></i> Borrar historial</button>
+          <button class="btn btn-danger" onclick="clearStockLog()"><i class="ti ti-trash"></i> Borrar historial</button>
         </div>
       </div>
     </div>
 
-    <div class="toast" id="toast"></div>
+    <!-- Confirmación propia (reemplaza confirm() del navegador) -->
+    <div class="overlay" id="modal-confirmar" onclick="overlayClose(event, 'modal-confirmar')">
+      <div class="modal modal-xs" role="alertdialog" aria-modal="true" aria-labelledby="confirmar-titulo" aria-describedby="confirmar-texto">
+        <div class="modal-head">
+          <div class="modal-title" id="confirmar-titulo">Confirmar</div>
+          <button class="icon-btn" onclick="closeModal('modal-confirmar')" title="Cerrar" aria-label="Cerrar"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="modal-body">
+          <p class="confirmar-texto" id="confirmar-texto"></p>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" id="confirmar-cancelar">Cancelar</button>
+          <button class="btn btn-danger" id="confirmar-aceptar">Eliminar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
       const API = '';
@@ -1993,6 +1853,22 @@
         const text = await res.text();
         if (!text) return {};
         try { return JSON.parse(text); } catch { return {}; }
+      }
+
+      // Escapa texto para insertarlo en HTML (contenido o atributos)
+      function escHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Fecha 'YYYY-MM-DD' en la hora local del navegador (toISOString usa UTC
+      // y después de las 21 hs en Argentina devuelve el día siguiente)
+      function fechaLocalStr(d = new Date()) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
       // ── NAVEGACIÓN ─────────────────────────────────────────────────────────────
@@ -2056,9 +1932,9 @@
       const estadoConfig = {
         ingresado: { label: 'Ingresado', cls: 'pill-gray', icon: 'ti-file' },
         en_proceso: { label: 'En proceso', cls: 'pill-blue', icon: 'ti-tool' },
-        esperando_seguro: { label: 'Esperando seguro', cls: 'pill-yellow', icon: 'ti-phone-call' },
-        aprobado: { label: 'Con orden de trabajo', cls: 'pill-orange', icon: 'ti-circle-check' },
-        reclamar_franquicia: { label: 'Reclamar franquicia', cls: 'pill-red', icon: 'ti-alert-triangle' },
+        esperando_seguro: { label: 'Esperando seguro', cls: 'pill-orange', icon: 'ti-phone-call' },
+        aprobado: { label: 'Con orden de trabajo', cls: 'pill-anil', icon: 'ti-circle-check' },
+        reclamar_franquicia: { label: 'Reclamar franquicia', cls: 'pill-orange', icon: 'ti-alert-triangle' },
         facturado: { label: 'Facturado', cls: 'pill-green', icon: 'ti-receipt' },
         rechazado: { label: 'Rechazado', cls: 'pill-red', icon: 'ti-x' },
         listo: { label: 'Listo para entregar', cls: 'pill-green', icon: 'ti-check' },
@@ -2074,14 +1950,17 @@
       function mostrarDias(v) {
         return v.estado === 'entregado' ? '' : `${v.dias}d`;
       }
+      // Fecha para mostrar: dd-mm-aaaa (acepta 'aaaa-mm-dd' o un Date)
+      function fmtDia(f) {
+        if (!f) return '';
+        const d = typeof f === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(f) ? new Date(f + 'T12:00:00') : new Date(f);
+        if (Number.isNaN(d.getTime())) return '';
+        return `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+      }
       function fmtFecha(dt) {
         if (!dt) return '—';
         const d = new Date(dt);
-        return (
-          d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
-          ' ' +
-          d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
-        );
+        return fmtDia(d) + ' · ' + d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false });
       }
 
       // ── DASHBOARD ──────────────────────────────────────────────────────────────
@@ -2097,7 +1976,7 @@
       <div class="stat-card"><div class="stat-label"><i class="ti ti-alert-triangle"></i> ALERTAS ACTIVAS</div><div class="stat-val" style="color:var(--red)">${stats.alertas}</div></div>
     `;
 
-          const hoyStr = new Date().toISOString().split('T')[0];
+          const hoyStr = fechaLocalStr();
 
           // Mostrar cartel especial si alguna novedad tiene recordatorio HOY exacto
           const recordatoriosHoy = alertas.filter(a => a.recordatorio_fecha === hoyStr);
@@ -2106,16 +1985,16 @@
             if (!bannerEl) {
               const banner = document.createElement('div');
               banner.id = 'dash-recordatorio-hoy';
-              banner.style.cssText = 'margin-bottom:12px;padding:14px 18px;background:rgba(232,197,71,0.12);border:1px solid rgba(232,197,71,0.4);border-radius:8px;display:flex;align-items:flex-start;gap:12px';
+              banner.style.cssText = 'margin:14px 16px 4px;padding:14px 16px;background:var(--orange-dim);border-radius:16px;display:flex;align-items:flex-start;gap:12px';
               banner.innerHTML = `
-                <i class="ti ti-bell-ringing" style="font-size:22px;color:var(--accent);flex-shrink:0;margin-top:1px"></i>
+                <i class="ti ti-bell-ringing" style="font-size:22px;color:var(--orange);flex-shrink:0;margin-top:1px"></i>
                 <div style="flex:1">
-                  <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px">
-                    📅 Recordatorio${recordatoriosHoy.length > 1 ? 's' : ''} para hoy
+                  <div style="font-size:14px;font-weight:600;color:var(--orange);margin-bottom:4px">
+                    Recordatorio${recordatoriosHoy.length > 1 ? 's' : ''} para hoy
                   </div>
                   ${recordatoriosHoy.map(a => `
-                    <div style="font-size:12px;color:var(--text);margin-bottom:2px">
-                      · ${a.titulo} ${a.vehiculos?.patente ? `<span style="color:var(--muted);font-family:var(--mono)">(${a.vehiculos.patente})</span>` : ''}
+                    <div style="font-size:13px;color:var(--text);margin-bottom:2px">
+                      ${escHtml(a.titulo)}${a.vehiculos?.patente && !String(a.titulo).includes(a.vehiculos.patente) ? ` <span style="color:var(--muted)">— ${escHtml(a.vehiculos.patente)}</span>` : ''}
                     </div>`).join('')}
                 </div>
                 <button class="icon-btn" style="flex-shrink:0" onclick="this.closest('#dash-recordatorio-hoy').remove()" title="Cerrar"><i class="ti ti-x"></i></button>
@@ -2134,27 +2013,28 @@
                   .map(a => {
                     const esHoy = a.recordatorio_fecha === hoyStr;
                     const esFuturo = a.recordatorio_fecha && a.recordatorio_fecha > hoyStr;
-                    const recordLabel = a.recordatorio_fecha
-                      ? `<span style="font-size:10px;font-family:var(--mono);color:${esHoy ? 'var(--accent)' : 'var(--muted)'}">
-                          <i class="ti ti-calendar" style="font-size:10px"></i>
-                          ${esHoy ? '📅 HOY' : esFuturo ? 'hasta ' + a.recordatorio_fecha : 'vencido ' + a.recordatorio_fecha}
+                    const recordLabel = a.recordatorio_fecha && !esHoy
+                      ? `<span style="font-size:12px;color:${esFuturo ? 'var(--muted)' : 'var(--orange)'}">
+                          <i class="ti ti-calendar" style="font-size:12px"></i>
+                          ${esFuturo ? 'Hasta el ' + fmtDia(a.recordatorio_fecha) : 'Vencido el ' + fmtDia(a.recordatorio_fecha)}
                         </span>` : '';
+                    const muestraPatente = a.vehiculos?.patente && !String(a.titulo).includes(a.vehiculos.patente);
                     return `
-          <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);${esHoy ? 'background:rgba(232,197,71,0.05)' : ''}">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border)">
             <div style="width:8px;height:8px;border-radius:50%;background:${colorDot[a.tipo] || 'var(--muted)'};flex-shrink:0"></div>
             <div style="flex:1;min-width:0">
-              <div style="font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                ${a.titulo}
-                ${esHoy ? '<span style="font-size:10px;padding:2px 6px;background:var(--accent-dim);color:var(--accent);border-radius:4px;font-family:var(--mono)">HOY</span>' : ''}
+              <div style="font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                ${escHtml(a.titulo)}
+                ${esHoy ? '<span class="tag-urgente" style="margin-left:0"><i class="ti ti-bell-ringing"></i> Hoy</span>' : ''}
               </div>
-              ${a.descripcion ? `<div style="font-size:12px;color:var(--muted);margin-top:1px">${a.descripcion}</div>` : ''}
-              <div style="margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              ${a.descripcion ? `<div style="font-size:13px;color:var(--muted);margin-top:1px">${escHtml(a.descripcion)}</div>` : ''}
+              ${recordLabel || muestraPatente ? `<div style="margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                 ${recordLabel}
-                ${a.vehiculos?.patente ? `<span style="font-size:10px;font-family:var(--mono);color:var(--muted)">${a.vehiculos.patente}</span>` : ''}
-              </div>
+                ${muestraPatente ? `<span class="mono" style="font-size:12px;color:var(--muted)">${escHtml(a.vehiculos.patente)}</span>` : ''}
+              </div>` : ''}
             </div>
             ${a.vehiculo_id ? `<button class="btn btn-ghost" style="font-size:12px;padding:5px 10px;flex-shrink:0" onclick="openDetalle(${a.vehiculo_id})">Ver</button>` : ''}
-            <button class="icon-btn" style="flex-shrink:0" title="Marcar leída" onclick="marcarLeida(${a.id})"><i class="ti ti-check"></i></button>
+            <button class="icon-btn" style="flex-shrink:0" title="Marcar como leída" aria-label="Marcar como leída" onclick="marcarLeida(${a.id})"><i class="ti ti-check"></i></button>
           </div>`;
                   })
                   .join('');
@@ -2178,10 +2058,10 @@
             if (emptyEl) dashAlerts.innerHTML = '';
             lowStockItems.forEach(nombre => {
               const row = document.createElement('div');
-              row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);background:rgba(226,75,74,0.05)';
+              row.style.cssText = 'display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--red-dim)';
               row.innerHTML = `
                 <div style="width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0"></div>
-                <div style="flex:1;font-size:13px;font-weight:500;color:var(--red)">🔴 POCO STOCK DE ${nombre}</div>
+                <div style="flex:1;font-size:13px;font-weight:500;color:var(--red)"><i class="ti ti-alert-circle" style="vertical-align:-3px;margin-right:6px"></i>Poco stock de ${nombre}</div>
                 <button class="btn btn-ghost" style="font-size:12px;padding:5px 10px;flex-shrink:0" onclick="goPage('stock')"><i class="ti ti-package"></i> Ver stock</button>`;
               dashAlerts.appendChild(row);
             });
@@ -2195,7 +2075,7 @@
         <td class="mono">
             ${v.patente}
             ${v.dias >= 15 ? '<span class="tag-urgente"><i class="ti ti-alert-triangle" style="font-size:10px"></i> urgente</span>' : ''}
-            <div style="font-size:10px; color:var(--muted); margin-top:2px;">Ref: ${v.nro_siniestro || 'Particular'}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px; white-space:nowrap;">${v.nro_siniestro ? 'Siniestro ' + escHtml(v.nro_siniestro) : 'Particular'}</div>
         </td>
         <td>${v.modelo}</td>
         <td>${v.cliente_nombre || '—'}</td>
@@ -2242,7 +2122,7 @@
               ${n.patente ? `<span class="pill pill-gray" style="font-size:10px">${n.patente}</span>` : ''}
             </div>
             <div class="nov-detail">${n.descripcion}</div>
-            ${n.recordatorio_fecha ? `<div style="margin-top:4px;font-size:11px;color:var(--orange);font-family:var(--mono)"><i class="ti ti-calendar" style="font-size:11px"></i> Recordatorio: ${n.recordatorio_fecha}</div>` : ''}
+            ${n.recordatorio_fecha ? `<div style="margin-top:4px;font-size:11px;color:var(--orange);font-family:var(--mono)"><i class="ti ti-calendar" style="font-size:12px"></i> Recordatorio: ${fmtDia(n.recordatorio_fecha)}</div>` : ''}
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
             <span class="nov-time">${fmtFecha(n.creado_en)}</span>
@@ -2293,30 +2173,31 @@
         const estado = document.getElementById('veh-filter-estado')?.value || '';
         let url = '/api/vehiculos?';
         if (q) url += `q=${encodeURIComponent(q)}&`;
-        if (estado) url += `estado=${estado}`;
+        if (estado) url += `estado=${encodeURIComponent(estado)}`;
         const list = await api(url).catch(() => []);
         document.getElementById('veh-tbody').innerHTML =
           list.length === 0
-            ? `<tr><td colspan="7" class="empty-state">Sin resultados</td></tr>`
+            ? `<tr><td colspan="8" class="empty-state">Sin resultados</td></tr>`
             : list
                 .map(
                   (v) => `
         <tr>
-          <td class="mono" style="font-weight:500">
-            ${v.patente}
+          <td class="mono" style="font-weight:600">
+            ${escHtml(v.patente)}
             ${v.dias >= 15 ? '<span class="tag-urgente"><i class="ti ti-alert-triangle" style="font-size:10px"></i> urgente</span>' : ''}
-            <div style="font-size:11px; color:var(--accent); margin-top:4px;">#${v.nro_siniestro || 'Particular'}</div>
+            <div style="font-size:12px; font-weight:500; color:var(--accent); margin-top:4px; white-space:nowrap;">${v.nro_siniestro ? 'Siniestro ' + escHtml(v.nro_siniestro) : 'Particular'}</div>
           </td>
-          <td>${v.modelo}</td>
-          <td>${v.fecha_pago ? new Date(v.fecha_pago + 'T00:00:00').toLocaleDateString('es-AR') : '<span style="color:var(--muted)">Sin registrar</span>'}</td>
-          <td style="font-size:12px;color:var(--muted)">${v.aseguradora || '—'}</td>
-          <td>${estadoPill(v.estado)}</td>
-          <td style="color:${diasColor(v.dias)};font-weight:500;font-family:var(--mono)">${mostrarDias(v)}</td>
+          <td data-label="Vehículo">${escHtml(v.modelo)}</td>
+          <td data-label="Fecha de pago">${v.fecha_pago ? fmtDia(v.fecha_pago) : '<span style="color:var(--muted)">Sin registrar</span>'}</td>
+          <td data-label="Compañía cliente" style="color:var(--muted)">${escHtml(v.aseguradora) || '—'}</td>
+          <td data-label="Compañía tercero" style="color:var(--muted)">${escHtml(v.aseguradora_tercero) || '—'}</td>
+          <td data-label="Estado">${estadoPill(v.estado)}</td>
+          <td data-label="Días" style="color:${diasColor(v.dias)};font-weight:600">${mostrarDias(v)}</td>
           <td><div class="actions">
-            <button class="icon-btn" title="Documentación" onclick="openDocumentacion(${v.id}, ${JSON.stringify(v.ruta_documentacion || '')})"><i class="ti ti-folder"></i></button>
-            <button class="icon-btn" title="Ver detalle" onclick="openDetalle(${v.id})"><i class="ti ti-eye"></i></button>
-            <button class="icon-btn" title="Editar" onclick="editVehiculo(${v.id})"><i class="ti ti-edit"></i></button>
-            <button class="icon-btn danger" title="Eliminar vehículo" onclick="eliminarVehiculo(${v.id})"><i class="ti ti-trash"></i></button>
+            <button class="icon-btn" title="Documentación" aria-label="Documentación" onclick="openDocumentacion(${v.id}, ${escHtml(JSON.stringify(v.ruta_documentacion || ''))})"><i class="ti ti-folder"></i></button>
+            <button class="icon-btn" title="Ver detalle" aria-label="Ver detalle" onclick="openDetalle(${v.id})"><i class="ti ti-eye"></i></button>
+            <button class="icon-btn" title="Editar" aria-label="Editar" onclick="editVehiculo(${v.id})"><i class="ti ti-edit"></i></button>
+            <button class="icon-btn danger" title="Eliminar vehículo" aria-label="Eliminar vehículo" onclick="eliminarVehiculo(${v.id})"><i class="ti ti-trash"></i></button>
           </div></td>
         </tr>`
                 )
@@ -2403,7 +2284,7 @@
 
       // ── ELIMINAR VEHÍCULO ──────────────────────────────────────────────────────
       async function eliminarVehiculo(id) {
-        if (!confirm('¿Eliminar este vehículo? Esta acción no se puede deshacer.')) return;
+        if (!(await confirmar({ titulo: 'Eliminar vehículo', mensaje: '¿Elimina este vehículo y todas sus novedades? Esta acción no se puede deshacer.' }))) return;
         try {
           await api(`/api/vehiculos/${id}`, { method: 'DELETE' });
           showToast('Vehículo eliminado', 'success');
@@ -2413,21 +2294,21 @@
           else if (currentPage === 'entrega') renderEntrega();
           else if (currentPage === 'seguimiento') renderSeguimiento();
         } catch (e) {
-          showToast('Error al eliminar: ' + e.message, 'error');
+          showToast('No se pudo eliminar. ' + e.message, 'error');
         }
       }
 
       async function marcarEntregado(id) {
-        if (!confirm('¿Confirmás que el vehículo fue entregado al cliente?')) return;
+        if (!(await confirmar({ titulo: 'Marcar como entregado', mensaje: '¿Confirma que el vehículo fue entregado al cliente?', accion: 'Marcar entregado', peligro: false }))) return;
         try {
-          const veh = await api(`/api/vehiculos/${id}`).catch(() => null);
-          if (!veh) return showToast('No se encontró el vehículo', 'error');
-          await api(`/api/vehiculos/${id}`, { method: 'PUT', body: { ...veh, estado: 'entregado', en_taller: 'no' } });
-          showToast('Vehículo entregado — estado actualizado a Entregado ✓', 'success');
+          // Sólo se mandan los campos que cambian (antes se mandaba el objeto entero,
+          // con campos calculados como cliente_nombre/dias que no son columnas)
+          await api(`/api/vehiculos/${id}`, { method: 'PUT', body: { estado: 'entregado', en_taller: 'no' } });
+          showToast('Vehículo entregado — estado actualizado a Entregado', 'success');
           renderEntrega();
           // If dashboard is in background, it will refresh next time
         } catch(e) {
-          showToast('Error: ' + e.message, 'error');
+          showToast('No se pudo actualizar. ' + e.message, 'error');
         }
       }
 
@@ -2453,9 +2334,12 @@
       <div class="detail-field"><div class="detail-field-label">TELÉFONO</div><div class="detail-field-val"><a href="tel:${v.cliente_telefono}" style="color:var(--blue)">${v.cliente_telefono || '—'}</a></div></div>
       <div class="detail-field"><div class="detail-field-label">AUTO EN TALLER</div><div class="detail-field-val">${v.en_taller === 'si' ? '<span class="pill pill-green">Sí</span>' : '<span class="pill pill-orange">No — trae al terminar</span>'}</div></div>
       
-      <div class="detail-field full" style="border: 1px solid var(--accent); background: var(--surface);">
-        <div class="detail-field-label" style="color: var(--accent);">ASEGURADORA / CASO ACTIVO</div>
-        <div class="detail-field-val">${v.aseguradora || '—'} &nbsp;·&nbsp; <span class="mono">${v.nro_siniestro || 'Particular'}</span></div>
+      <div class="detail-field full">
+        <div class="detail-field-label" style="color: var(--accent);">COMPAÑÍAS / CASO ACTIVO</div>
+        <div class="detail-field-val">
+          Cliente: ${escHtml(v.aseguradora) || '—'} &nbsp;·&nbsp; Tercero: ${escHtml(v.aseguradora_tercero) || '—'}
+          &nbsp;·&nbsp; <span class="mono">${escHtml(v.nro_siniestro) || 'Particular'}</span>
+        </div>
       </div>
       
       <div class="detail-field full"><div class="detail-field-label">ESTADO</div><div class="detail-field-val">${estadoPill(v.estado)} &nbsp; <span style="color:${diasColor(v.dias)};font-family:var(--mono);font-size:12px">${v.estado === 'entregado' ? '' : v.dias + ' días en el sistema'}</span></div></div>
@@ -2481,10 +2365,10 @@
                     <div>
                       <div class="tl-text" style="font-weight:500">${n.titulo}</div>
                       ${n.descripcion ? `<div class="tl-text" style="color:var(--muted);font-size:12px;margin-top:2px">${n.descripcion}</div>` : ''}
-                      ${n.recordatorio_fecha ? `<div style="margin-top:3px;font-size:11px;color:var(--orange);font-family:var(--mono)">Recordatorio: ${n.recordatorio_fecha}</div>` : ''}
+                      ${n.recordatorio_fecha ? `<div style="margin-top:3px;font-size:12px;color:var(--orange)">Recordatorio: ${fmtDia(n.recordatorio_fecha)}</div>` : ''}
                       <div class="tl-time">${fmtFecha(n.creado_en)}</div>
                     </div>
-                    <button class="icon-btn danger" style="width:24px;height:24px;font-size:11px;flex-shrink:0" title="Eliminar" onclick="eliminarNovedad(${n.id})"><i class="ti ti-trash"></i></button>
+                    <button class="icon-btn danger" title="Eliminar novedad" aria-label="Eliminar novedad" onclick="eliminarNovedad(${n.id})"><i class="ti ti-trash"></i></button>
                   </div>
                 </div>
               </div>`
@@ -2515,6 +2399,7 @@
           'vf-color',
           'vf-km',
           'vf-aseguradora',
+          'vf-aseguradora-tercero',
           'vf-siniestro',
           'vf-fecha-pago',
           'vf-trabajo',
@@ -2550,6 +2435,7 @@
         document.getElementById('vf-km').value = v.km_ingreso || '';
         document.getElementById('vf-cliente').value = v.cliente_id || '';
         document.getElementById('vf-aseguradora').value = v.aseguradora || '';
+        document.getElementById('vf-aseguradora-tercero').value = v.aseguradora_tercero || '';
         document.getElementById('vf-siniestro').value = v.nro_siniestro || '';
         document.getElementById('vf-fecha-pago').value = v.fecha_pago || '';
         document.getElementById('vf-estado').value = v.estado;
@@ -2570,6 +2456,7 @@
           km_ingreso: document.getElementById('vf-km').value || null,
           cliente_id: document.getElementById('vf-cliente').value || null,
           aseguradora: document.getElementById('vf-aseguradora').value.trim(),
+          aseguradora_tercero: document.getElementById('vf-aseguradora-tercero').value.trim() || null,
           nro_siniestro: document.getElementById('vf-siniestro').value.trim(),
           fecha_pago: document.getElementById('vf-fecha-pago').value || null,
           estado: document.getElementById('vf-estado').value,
@@ -2578,8 +2465,10 @@
           observaciones: document.getElementById('vf-obs').value.trim(),
           ruta_documentacion: document.getElementById('vf-doc-path').value.trim() || null,
         };
-        if (!body.patente || !body.modelo)
-          return showToast('Patente y modelo son obligatorios', 'error');
+        if (marcarErrores([
+          !body.patente && { id: 'vf-patente', msg: 'Ingrese la patente.' },
+          !body.modelo && { id: 'vf-modelo', msg: 'Ingrese la marca y el modelo.' },
+        ])) return;
         try {
           if (editVehId) {
             await api(`/api/vehiculos/${editVehId}`, { method: 'PUT', body });
@@ -2619,7 +2508,7 @@
                 body: JSON.stringify({ id: currentVehicleId })
               });
                 if (resp.ok) {
-                  showToast('Explorador abierto desde el servidor', 'success');
+                  showToast('Carpeta abierta.', 'success');
                   return;
                 }
                 // si falla, seguimos al fallback
@@ -2649,7 +2538,7 @@
           navigator.clipboard.writeText(currentDocPath).then(() => {
             showToast('Ruta copiada al portapapeles', 'success');
           }).catch(() => {
-            showToast('No se pudo copiar la ruta automáticamente. Copiala manualmente: ' + currentDocPath, 'error');
+            showToast('No se pudo copiar la ruta automáticamente. Cópiela manualmente: ' + currentDocPath, 'error');
           });
         }
 
@@ -2684,8 +2573,10 @@
           direccion: document.getElementById('cf-dir').value.trim(),
           observaciones: document.getElementById('cf-obs').value.trim(),
         };
-        if (!body.nombre || !body.telefono)
-          return showToast('Nombre y teléfono son obligatorios', 'error');
+        if (marcarErrores([
+          !body.nombre && { id: 'cf-nombre', msg: 'Ingrese el nombre.' },
+          !body.telefono && { id: 'cf-tel', msg: 'Ingrese el teléfono.' },
+        ])) return;
         try {
           if (editCliId) {
             await api(`/api/clientes/${editCliId}`, { method: 'PUT', body });
@@ -2750,7 +2641,7 @@
         let titulo;
         if (tipo === 'alerta') {
           titulo = document.getElementById('nf-titulo').value.trim();
-          if (!titulo) return showToast('El título es obligatorio para alertas', 'error');
+          if (marcarErrores([!titulo && { id: 'nf-titulo', msg: 'Ingrese un título para la alerta.' }])) return;
         } else {
           const tipoLabel = { info: 'NOVEDAD', seguimiento: 'SEGUIMIENTO', ok: 'RESUELTO' }[tipo] || 'NOVEDAD';
           titulo = _novPatente ? `${_novPatente} ${tipoLabel}` : tipoLabel;
@@ -2763,7 +2654,7 @@
         if (tipo === 'seguimiento' && !recordatorio_fecha) {
           let d = new Date(); let added = 0;
           while (added < 2) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) added++; }
-          recordatorio_fecha = d.toISOString().split('T')[0];
+          recordatorio_fecha = fechaLocalStr(d);
         }
         try {
           await api('/api/novedades', {
@@ -2773,7 +2664,7 @@
           let msg = 'Novedad guardada';
           if (recordatorio_fecha) {
             const d = new Date(recordatorio_fecha + 'T12:00:00');
-            const label = d.toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const label = fmtDia(d);
             msg = `Novedad guardada — recordatorio el ${label}`;
           }
           showToast(msg, 'success');
@@ -2785,7 +2676,7 @@
         }
       }
       async function eliminarNovedad(id) {
-        if (!confirm('¿Eliminar esta novedad? Esta acción no se puede deshacer.')) return;
+        if (!(await confirmar({ titulo: 'Eliminar novedad', mensaje: '¿Elimina esta novedad? Esta acción no se puede deshacer.' }))) return;
         try {
           await api(`/api/novedades/${id}`, { method: 'DELETE' });
           showToast('Novedad eliminada', 'success');
@@ -2794,7 +2685,7 @@
           if (currentPage === 'novedades') renderNovedades();
           updateNotifBadge();
         } catch (e) {
-          showToast('Error al eliminar: ' + e.message, 'error');
+          showToast('No se pudo eliminar. ' + e.message, 'error');
         }
       }
 
@@ -2816,7 +2707,7 @@
         api('/api/stock', {
           method: 'PUT',
           body: { stock_json: globalStock, log_json: globalStockLog }
-        }).catch(e => showToast("Error guardando stock en la nube", "error"));
+        }).catch(e => showToast("No se pudo guardar el stock. Intente nuevamente.", "error"));
       }
 
       function loadStock() { return globalStock; }
@@ -2829,7 +2720,7 @@
         const now = new Date();
         const hh = String(now.getHours()).padStart(2,'0');
         const mm = String(now.getMinutes()).padStart(2,'0');
-        const fecha = now.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+        const fecha = fmtDia(now);
         log.unshift({ id: Date.now(), tipo, fecha, hora: `${hh}:${mm}`, item: itemNombre, cantidad: Number(cantidad), empleado: empleado || '' });
         saveStockLog(log);
       }
@@ -2842,7 +2733,7 @@
       let _selectedItemColor = 'accent';
 
       const EMPLEADOS = ['JUAN', 'PEDRO', 'GUSTI', 'MARIO', 'LUCAS'];
-      const colorVarsStock = { accent:'#e8c547', blue:'#4a9ee8', green:'#4caf7d', red:'#e24b4a', orange:'#e8904a' };
+      const colorVarsStock = { accent:'#0ea5e9', blue:'#3b5bdb', green:'#16a34a', red:'#dc2626', orange:'#fa623c' };
 
       function fmtQty(cantidad) {
         const n = Number(cantidad);
@@ -2854,7 +2745,7 @@
         const cats = loadStock();
         const el = document.getElementById('stock-list');
         if (!cats.length) {
-          el.innerHTML = '<div class="empty-state"><i class="ti ti-package"></i><div>Sin categorías</div><div style="font-size:11px;margin-top:4px">Agregá una categoría para empezar a registrar materiales.</div></div>';
+          el.innerHTML = '<div class="empty-state"><i class="ti ti-package"></i><div>Sin categorías</div><div style="font-size:11px;margin-top:4px">Agregue una categoría para empezar a registrar materiales.</div></div>';
           return;
         }
         el.innerHTML = cats.map((cat, catIdx) => {
@@ -2866,16 +2757,16 @@
             <div class="stock-cat-header" onclick="toggleStockCat(${cat.id})">
               <div class="stock-cat-header-left">
                 <div class="stock-order-btns" onclick="event.stopPropagation()">
-                  <button class="stock-order-btn" title="Subir categoría" ${isFirst ? 'disabled' : ''} onclick="moveStockCat(${cat.id},-1)">⬆</button>
-                  <button class="stock-order-btn" title="Bajar categoría" ${isLast  ? 'disabled' : ''} onclick="moveStockCat(${cat.id}, 1)">⬇</button>
+                  <button class="stock-order-btn" title="Subir categoría" ${isFirst ? 'disabled' : ''} onclick="moveStockCat(${cat.id},-1)" aria-label="Subir categoría"><i class="ti ti-arrow-up"></i></button>
+                  <button class="stock-order-btn" title="Bajar categoría" ${isLast  ? 'disabled' : ''} onclick="moveStockCat(${cat.id}, 1)" aria-label="Bajar categoría"><i class="ti ti-arrow-down"></i></button>
                 </div>
                 <i class="ti ti-chevron-right stock-cat-chevron" id="stock-chev-${cat.id}"></i>
                 <span class="stock-cat-name">${cat.nombre}</span>
                 <span class="stock-cat-count">${items.length} ítem${items.length !== 1 ? 's' : ''}</span>
               </div>
               <div style="display:flex;gap:6px" onclick="event.stopPropagation()">
-                <button class="icon-btn" style="width:26px;height:26px;font-size:12px" title="Editar categoría" onclick="openEditStockCat(${cat.id})"><i class="ti ti-edit"></i></button>
-                <button class="icon-btn danger" style="width:26px;height:26px;font-size:12px" title="Eliminar categoría" onclick="deleteStockCat(${cat.id})"><i class="ti ti-trash"></i></button>
+                <button class="icon-btn" title="Editar categoría" aria-label="Editar categoría" onclick="openEditStockCat(${cat.id})"><i class="ti ti-edit"></i></button>
+                <button class="icon-btn danger" title="Eliminar categoría" aria-label="Eliminar categoría" onclick="deleteStockCat(${cat.id})"><i class="ti ti-trash"></i></button>
               </div>
             </div>
             <div class="stock-items" id="stock-items-${cat.id}">
@@ -2888,13 +2779,13 @@
                 <div class="stock-item-row">
                   <div class="stock-item-color-dot" style="background:${dotColor}"></div>
                   <div class="stock-item-name">${item.nombre}</div>
-                  ${(item.cantidad !== null && item.cantidad !== '') ? `<span class="stock-item-qty${isLow?' low-stock':''}">${fmtQty(item.cantidad)}${isLow?' ⚠️':''}</span>` : ''}
+                  ${(item.cantidad !== null && item.cantidad !== '') ? `<span class="stock-item-qty${isLow?' low-stock':''}">${fmtQty(item.cantidad)}${isLow?' <i class="ti ti-alert-triangle" title="Debajo del stock mínimo"></i>':''}</span>` : ''}
                   ${item.notas ? `<span class="stock-item-notas">${item.notas}</span>` : ''}
                   <div style="display:flex;gap:5px;margin-left:auto;flex-wrap:nowrap;align-items:center">
                     <button class="btn-stock-add" onclick="openSumar(${cat.id},${item.id})" title="Sumar stock"><i class="ti ti-plus" style="font-size:10px"></i> Sumar</button>
                     <button class="btn-stock-sub" onclick="openRetirar(${cat.id},${item.id})" title="Retirar stock"><i class="ti ti-minus" style="font-size:10px"></i> Retirar</button>
-                    <button class="icon-btn" style="width:24px;height:24px;font-size:11px" title="Editar" onclick="openEditStockItem(${cat.id},${item.id})"><i class="ti ti-edit"></i></button>
-                    <button class="icon-btn danger" style="width:24px;height:24px;font-size:11px" title="Eliminar" onclick="deleteStockItem(${cat.id},${item.id})"><i class="ti ti-trash"></i></button>
+                    <button class="icon-btn" title="Editar ítem" aria-label="Editar ítem" onclick="openEditStockItem(${cat.id},${item.id})"><i class="ti ti-edit"></i></button>
+                    <button class="icon-btn danger" title="Eliminar ítem" aria-label="Eliminar ítem" onclick="deleteStockItem(${cat.id},${item.id})"><i class="ti ti-trash"></i></button>
                   </div>
                 </div>`;
               }).join('')}
@@ -2947,7 +2838,7 @@
 
       function saveStockCategoria() {
         const nombre = document.getElementById('scat-nombre').value.trim().toUpperCase();
-        if (!nombre) return showToast('El nombre es obligatorio', 'error');
+        if (marcarErrores([!nombre && { id: 'scat-nombre', msg: 'Ingrese el nombre de la categoría.' }])) return;
         const cats = loadStock();
         if (_stockEditCatId) {
           const idx = cats.findIndex(c => c.id === _stockEditCatId);
@@ -2962,11 +2853,11 @@
         renderStock();
       }
 
-      function deleteStockCat(id) {
+      async function deleteStockCat(id) {
         const cats = loadStock();
         const cat = cats.find(c => c.id === id);
         if (!cat) return;
-        if (!confirm(`¿Eliminar la categoría "${cat.nombre}" y todos sus ítems?`)) return;
+        if (!(await confirmar({ titulo: 'Eliminar categoría', mensaje: `¿Elimina la categoría «${cat.nombre}» y todos sus ítems? Esta acción no se puede deshacer.` }))) return;
         saveStock(cats.filter(c => c.id !== id));
         showToast('Categoría eliminada', 'success');
         renderStock();
@@ -3017,7 +2908,7 @@
 
       function saveStockItem() {
         const nombre      = document.getElementById('sitem-nombre').value.trim().toUpperCase();
-        if (!nombre) return showToast('El nombre es obligatorio', 'error');
+        if (marcarErrores([!nombre && { id: 'sitem-nombre', msg: 'Ingrese el nombre del ítem.' }])) return;
         const cantidad    = document.getElementById('sitem-cantidad').value;
         const stockMinimo = document.getElementById('sitem-minimo').value;
         const notas       = document.getElementById('sitem-notas').value.trim().toUpperCase();
@@ -3043,8 +2934,8 @@
         }, 50);
       }
 
-      function deleteStockItem(catId, itemId) {
-        if (!confirm('¿Eliminar este ítem?')) return;
+      async function deleteStockItem(catId, itemId) {
+        if (!(await confirmar({ titulo: 'Eliminar ítem', mensaje: '¿Elimina este ítem del stock?' }))) return;
         const cats = loadStock();
         const catIdx = cats.findIndex(c => c.id === catId);
         if (catIdx < 0) return;
@@ -3075,7 +2966,7 @@
 
       function confirmSumar() {
         const qty = parseInt(document.getElementById('sumar-cantidad').value, 10);
-        if (!qty || qty < 1) return showToast('Ingresá una cantidad válida', 'error');
+        if (marcarErrores([(!qty || qty < 1) && { id: 'sumar-cantidad', msg: 'Ingrese una cantidad mayor a cero.' }])) return;
         const cats = loadStock();
         const catIdx  = cats.findIndex(c => c.id === _stockMovCatId);
         const itemIdx = cats[catIdx]?.items.findIndex(i => i.id === _stockMovItemId);
@@ -3110,8 +3001,10 @@
       function confirmRetirar() {
         const qty      = parseInt(document.getElementById('retirar-cantidad').value, 10);
         const empleado = document.getElementById('retirar-empleado').value;
-        if (!qty || qty < 1)  return showToast('Ingresá una cantidad válida', 'error');
-        if (!empleado)        return showToast('Seleccioná un empleado', 'error');
+        if (marcarErrores([
+          (!qty || qty < 1) && { id: 'retirar-cantidad', msg: 'Ingrese una cantidad mayor a cero.' },
+          !empleado && { id: 'retirar-empleado', msg: 'Seleccione quién retira.' },
+        ])) return;
         const cats = loadStock();
         const catIdx  = cats.findIndex(c => c.id === _stockMovCatId);
         const itemIdx = cats[catIdx]?.items.findIndex(i => i.id === _stockMovItemId);
@@ -3147,8 +3040,8 @@
             <thead><tr><th>TIPO</th><th>FECHA</th><th>HORA</th><th>ÍTEM</th><th>CANTIDAD</th><th>EMPLEADO</th></tr></thead>
             <tbody>
               ${log.map(e => `<tr>
-                <td class="${e.tipo === 'Ingreso' ? 'stock-log-ingreso' : 'stock-log-retiro'}">${e.tipo === 'Ingreso' ? '▲ INGRESO' : '▼ RETIRO'}</td>
-                <td class="mono">${e.fecha}</td>
+                <td class="${e.tipo === 'Ingreso' ? 'stock-log-ingreso' : 'stock-log-retiro'}">${e.tipo === 'Ingreso' ? '<i class="ti ti-arrow-up"></i> Ingreso' : '<i class="ti ti-arrow-down"></i> Retiro'}</td>
+                <td class="mono">${escHtml(String(e.fecha || '').replace(/\//g, '-'))}</td>
                 <td class="mono">${e.hora}</td>
                 <td style="text-transform:uppercase;font-weight:500">${e.item}</td>
                 <td class="mono">${fmtQty(e.cantidad)}</td>
@@ -3160,8 +3053,8 @@
         document.getElementById('modal-stock-log').classList.add('open');
       }
 
-      function clearStockLog() {
-        if (!confirm('¿Borrar todo el historial de movimientos?')) return;
+      async function clearStockLog() {
+        if (!(await confirmar({ titulo: 'Borrar historial', mensaje: '¿Borra todo el historial de movimientos? Esta acción no se puede deshacer.', accion: 'Borrar historial' }))) return;
         saveStockLog([]);
         showToast('Historial borrado', 'success');
         openStockLog();
@@ -3173,7 +3066,7 @@
       let editEventoId = null;
       let selectedEvColor = 'accent';
       const CAL_KEY = 'taller_eventos_v1';
-      const colorVars = { accent: '#e8c547', blue: '#4a9ee8', green: '#4caf7d', red: '#e24b4a', orange: '#e8904a' };
+      const colorVars = { accent: '#0ea5e9', blue: '#3b5bdb', green: '#16a34a', red: '#dc2626', orange: '#fa623c' };
 
       function loadEventos() {
         try { return JSON.parse(localStorage.getItem(CAL_KEY) || '[]'); } catch { return []; }
@@ -3183,19 +3076,19 @@
       }
       function selectEvColor(color, btn) {
         selectedEvColor = color;
-        document.querySelectorAll('.ev-color-btn').forEach(b => b.style.border = '3px solid transparent');
-        btn.style.border = '3px solid white';
+        document.querySelectorAll('.ev-color-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
       }
       function openModalEvento(fecha) {
         editEventoId = null;
         selectedEvColor = 'accent';
         document.getElementById('ev-titulo').value = '';
-        document.getElementById('ev-fecha').value = fecha || new Date().toISOString().split('T')[0];
+        document.getElementById('ev-fecha').value = fecha || fechaLocalStr();
         document.getElementById('ev-hora').value = '';
         document.getElementById('ev-desc').value = '';
-        document.querySelectorAll('.ev-color-btn').forEach(b => b.style.border = '3px solid transparent');
+        document.querySelectorAll('.ev-color-btn').forEach(b => b.classList.remove('active'));
         const firstBtn = document.querySelector('.ev-color-btn[data-color="accent"]');
-        if (firstBtn) firstBtn.style.border = '3px solid white';
+        if (firstBtn) firstBtn.classList.add('active');
         document.getElementById('modal-evento-title').textContent = 'Nuevo evento';
         document.getElementById('modal-evento').classList.add('open');
         setTimeout(() => document.getElementById('ev-titulo').focus(), 100);
@@ -3210,16 +3103,19 @@
         document.getElementById('ev-fecha').value = ev.fecha;
         document.getElementById('ev-hora').value = ev.hora || '';
         document.getElementById('ev-desc').value = ev.desc || '';
-        document.querySelectorAll('.ev-color-btn').forEach(b => b.style.border = '3px solid transparent');
+        document.querySelectorAll('.ev-color-btn').forEach(b => b.classList.remove('active'));
         const activeBtn = document.querySelector(`.ev-color-btn[data-color="${selectedEvColor}"]`);
-        if (activeBtn) activeBtn.style.border = '3px solid white';
+        if (activeBtn) activeBtn.classList.add('active');
         document.getElementById('modal-evento-title').textContent = 'Editar evento';
         document.getElementById('modal-evento').classList.add('open');
       }
       function saveEvento() {
         const titulo = document.getElementById('ev-titulo').value.trim();
         const fecha = document.getElementById('ev-fecha').value;
-        if (!titulo || !fecha) return showToast('Título y fecha son obligatorios', 'error');
+        if (marcarErrores([
+          !titulo && { id: 'ev-titulo', msg: 'Ingrese el título del evento.' },
+          !fecha && { id: 'ev-fecha', msg: 'Elija la fecha.' },
+        ])) return;
         const evs = loadEventos();
         if (editEventoId) {
           const idx = evs.findIndex(e => e.id === editEventoId);
@@ -3235,8 +3131,8 @@
         closeModal('modal-evento');
         renderCalendario();
       }
-      function eliminarEvento(id) {
-        if (!confirm('¿Eliminar este evento?')) return;
+      async function eliminarEvento(id) {
+        if (!(await confirmar({ titulo: 'Eliminar evento', mensaje: '¿Elimina este evento del calendario?' }))) return;
         const evs = loadEventos().filter(e => e.id !== id);
         saveEventos(evs);
         showToast('Evento eliminado', 'success');
@@ -3250,14 +3146,14 @@
         document.getElementById('cal-month-label').textContent = `${meses[calMonth]} ${calYear}`;
 
         const evs = loadEventos();
-        const today = new Date().toISOString().split('T')[0];
+        const today = fechaLocalStr();
 
         // Build calendar grid
         const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=sun
         const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
         const startOffset = (firstDay + 6) % 7; // Mon-based
 
-        let html = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center">';
+        let html = '<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center">';
         ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].forEach(d => {
           html += `<div style="font-size:10px;font-family:var(--mono);color:var(--muted);padding:4px 2px;letter-spacing:0.04em">${d}</div>`;
         });
@@ -3272,20 +3168,19 @@
           const isPast = dateStr < today;
 
           html += `<div onclick="openModalEvento('${dateStr}')" style="
-            border-radius:6px;padding:4px 2px;min-height:52px;cursor:pointer;position:relative;
+            border-radius:12px;padding:6px 4px;min-height:60px;cursor:pointer;position:relative;text-align:left;
             background:${isToday ? 'var(--accent-dim)' : 'var(--surface2)'};
             border:1px solid ${isToday ? 'var(--accent)' : 'var(--border)'};
             opacity:${isPast && !dayEvs.length ? '0.45' : '1'};
             transition:background 0.15s;
-          " onmouseover="this.style.background='var(--surface)'" onmouseout="this.style.background='${isToday ? 'var(--accent-dim)' : 'var(--surface2)'}'">
-            <div style="font-size:12px;font-weight:${isToday ? '700' : '400'};color:${isToday ? 'var(--accent)' : 'var(--text)'};margin-bottom:2px">${day}</div>
+          " onmouseover="this.style.background='var(--accent-dim)'" onmouseout="this.style.background='${isToday ? 'var(--accent-dim)' : 'var(--surface2)'}'">
+            <div style="font-size:12px;font-weight:${isToday ? '700' : '500'};color:${isToday ? 'var(--accent)' : 'var(--text)'};margin:0 0 3px 3px;font-variant-numeric:tabular-nums">${day}</div>
             ${dayEvs.slice(0, 3).map(ev => `
               <div onclick="event.stopPropagation();openEditEvento(${ev.id})" style="
-                font-size:9px;border-radius:3px;padding:1px 4px;margin-bottom:1px;
-                background:${colorVars[ev.color] || colorVars.accent}22;
-                color:${colorVars[ev.color] || colorVars.accent};
+                font-size:10px;font-weight:500;border-radius:999px;padding:1px 6px;margin-bottom:2px;
+                background:${colorVars[ev.color] || colorVars.accent}26;
+                color:var(--text);
                 white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-                border-left:2px solid ${colorVars[ev.color] || colorVars.accent};
                 cursor:pointer;
               " title="${ev.titulo}">${ev.hora ? ev.hora + ' ' : ''}${ev.titulo}</div>
             `).join('')}
@@ -3306,17 +3201,18 @@
         } else {
           upEl.innerHTML = upcoming.map(ev => {
             const d = new Date(ev.fecha + 'T12:00:00');
-            const label = d.toLocaleDateString('es-AR', { day: '2-digit', month: 'short' });
+            const label = fmtDia(d);
             const color = colorVars[ev.color] || colorVars.accent;
-            return `<div style="display:flex;gap:10px;align-items:flex-start;padding:8px;background:var(--surface2);border-radius:6px;border-left:3px solid ${color}">
+            return `<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--surface2);border-radius:12px">
+              <span style="width:9px;height:9px;border-radius:50%;background:${color};flex-shrink:0;margin-top:6px"></span>
               <div style="flex:1;min-width:0">
-                <div style="font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ev.titulo}</div>
-                <div style="font-size:11px;color:var(--muted);font-family:var(--mono)">${label}${ev.hora ? ' · ' + ev.hora : ''}</div>
+                <div style="font-size:13px;font-weight:600;color:var(--t-titulo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(ev.titulo)}</div>
+                <div style="font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums">${label}${ev.hora ? ' · ' + ev.hora : ''}</div>
                 ${ev.desc ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${ev.desc}</div>` : ''}
               </div>
               <div style="display:flex;gap:4px;flex-shrink:0">
-                <button class="icon-btn" style="width:24px;height:24px;font-size:12px" onclick="openEditEvento(${ev.id})" title="Editar"><i class="ti ti-edit"></i></button>
-                <button class="icon-btn danger" style="width:24px;height:24px;font-size:12px" onclick="eliminarEvento(${ev.id})" title="Eliminar"><i class="ti ti-trash"></i></button>
+                <button class="icon-btn" onclick="openEditEvento(${ev.id})" title="Editar evento" aria-label="Editar evento"><i class="ti ti-edit"></i></button>
+                <button class="icon-btn danger" onclick="eliminarEvento(${ev.id})" title="Eliminar evento" aria-label="Eliminar evento"><i class="ti ti-trash"></i></button>
               </div>
             </div>`;
           }).join('');
@@ -3325,17 +3221,133 @@
 
       // ── UTILIDADES ─────────────────────────────────────────────────────────────
       function closeModal(id) {
-        document.getElementById(id).classList.remove('open');
+        const overlay = document.getElementById(id);
+        overlay.classList.remove('open');
+        limpiarErrores(overlay);
       }
       function overlayClose(e, id) {
         if (e.target === e.currentTarget) closeModal(id);
       }
+      // Validación propia: marca cada campo con error, muestra el mensaje debajo,
+      // hace temblar la ventana y lleva el foco al primero. Devuelve true si hubo errores.
+      function limpiarErrores(raiz) {
+        raiz.querySelectorAll('.fg.con-error').forEach((fg) => {
+          fg.classList.remove('con-error');
+          fg.querySelector('.msj-error')?.remove();
+          fg.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid');
+        });
+      }
+      function marcarErrores(lista) {
+        const errores = lista.filter(Boolean);
+        const primero = errores[0] && document.getElementById(errores[0].id);
+        if (primero) limpiarErrores(primero.closest('.modal') || document);
+        errores.forEach(({ id, msg }) => {
+          const campo = document.getElementById(id);
+          const fg = campo?.closest('.fg');
+          if (!fg) return;
+          fg.classList.add('con-error');
+          campo.setAttribute('aria-invalid', 'true');
+          const m = document.createElement('div');
+          m.className = 'msj-error';
+          m.id = id + '-error';
+          m.textContent = msg;
+          campo.setAttribute('aria-describedby', m.id);
+          fg.appendChild(m);
+        });
+        if (!primero) return false;
+        primero.focus();
+        sacudirVentana();
+        return true;
+      }
+      // Al corregir un campo, su error desaparece
+      ['input', 'change'].forEach((ev) =>
+        document.addEventListener(ev, (e) => {
+          const fg = e.target.closest?.('.fg.con-error');
+          if (!fg) return;
+          fg.classList.remove('con-error');
+          fg.querySelector('.msj-error')?.remove();
+          e.target.removeAttribute('aria-invalid');
+        })
+      );
+      function sacudirVentana() {
+        const abiertas = document.querySelectorAll('.overlay.open .modal');
+        const modal = abiertas[abiertas.length - 1];
+        if (!modal) return;
+        modal.classList.remove('temblor');
+        void modal.offsetWidth;
+        modal.classList.add('temblor');
+        modal.addEventListener('animationend', () => modal.classList.remove('temblor'), { once: true });
+      }
+
+      // Escape cierra la ventana que esté más arriba
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const abiertas = [...document.querySelectorAll('.overlay.open')];
+        if (abiertas.length) closeModal(abiertas[abiertas.length - 1].id);
+      });
+
+      // Aviso abajo a la derecha: 6 s con barra de progreso
+      let toastTimer = null;
       function showToast(msg, type = 'success') {
         const t = document.getElementById('toast');
-        t.textContent = msg;
+        const icono = { success: 'ti-circle-check', error: 'ti-alert-circle', info: 'ti-info-circle' }[type] || 'ti-info-circle';
+        t.classList.remove('show');
+        void t.offsetWidth; // reinicia la barra de progreso si ya había un aviso
+        t.innerHTML = `<i class="ti ${icono}"></i><span>${escHtml(msg)}</span>`;
         t.className = `toast ${type} show`;
-        setTimeout(() => t.classList.remove('show'), 3000);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 6000);
+        // Error con una ventana abierta: la ventana tiembla brevemente
+        if (type === 'error') sacudirVentana();
       }
+
+      // Confirmación propia, en lugar de confirm() del navegador.
+      // Uso: if (!(await confirmar({ titulo, mensaje, accion }))) return;
+      function confirmar({ titulo = 'Confirmar', mensaje = '', accion = 'Eliminar', peligro = true } = {}) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('modal-confirmar');
+          const aceptar = document.getElementById('confirmar-aceptar');
+          const cancelar = document.getElementById('confirmar-cancelar');
+          document.getElementById('confirmar-titulo').textContent = titulo;
+          document.getElementById('confirmar-texto').textContent = mensaje;
+          aceptar.textContent = accion;
+          aceptar.className = `btn ${peligro ? 'btn-danger' : 'btn-primary'}`;
+          const terminar = (valor) => {
+            observer.disconnect();
+            aceptar.onclick = cancelar.onclick = null;
+            if (modal.classList.contains('open')) closeModal('modal-confirmar');
+            resolve(valor);
+          };
+          // Si se cierra con ✕, Escape o clic afuera, cuenta como «Cancelar»
+          const observer = new MutationObserver(() => {
+            if (!modal.classList.contains('open')) terminar(false);
+          });
+          aceptar.onclick = () => terminar(true);
+          cancelar.onclick = () => terminar(false);
+          modal.classList.add('open');
+          observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+          setTimeout(() => cancelar.focus(), 50);
+        });
+      }
+
+      // Modo claro / oscuro: se recuerda en el navegador; el cambio es con fundido
+      function actualizarBotonTema() {
+        const oscuro = document.documentElement.dataset.tema === 'oscuro';
+        document.getElementById('tema-icono').className = `ti ${oscuro ? 'ti-sun' : 'ti-moon'}`;
+        document.getElementById('tema-texto').textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+      }
+      function alternarTema() {
+        const nuevo = document.documentElement.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+        try { localStorage.setItem('tema', nuevo); } catch (e) {}
+        const aplicar = () => {
+          document.documentElement.dataset.tema = nuevo;
+          actualizarBotonTema();
+        };
+        const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !reducir) document.startViewTransition(aplicar);
+        else aplicar();
+      }
+      actualizarBotonTema();
 
       // ── INIT ───────────────────────────────────────────────────────────────────
       async function initApp() {

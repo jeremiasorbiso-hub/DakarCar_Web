@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T12:56:05.792Z",
+  "title": "Design System: DakarCar",
+  "extensions": {
+    "colorMeta": {
+      "noche": {
+        "role": "neutral",
+        "displayName": "Noche",
+        "canonical": "#01002a",
+        "oklch": "oklch(13.1% 0.088 266.8)",
+        "tonalRamp": [
+          "#050a1b",
+          "#162243",
+          "#2a3d6e",
+          "#475b8f",
+          "#657cb2",
+          "#899ece",
+          "#b7c4e2",
+          "#ebeef7"
+        ]
+      },
+      "anil": {
+        "role": "primary",
+        "displayName": "Añil de identidad",
+        "canonical": "#010158",
+        "oklch": "oklch(21.0% 0.143 264.8)",
+        "tonalRamp": [
+          "#020824",
+          "#091d56",
+          "#18378a",
+          "#3458ad",
+          "#5279d1",
+          "#799ceb",
+          "#adc4f5",
+          "#e8effd"
+        ]
+      },
+      "anil-claro": {
+        "role": "primary",
+        "displayName": "Añil claro",
+        "canonical": "#002a5e",
+        "oklch": "oklch(29.4% 0.103 256.7)",
+        "tonalRamp": [
+          "#010b1d",
+          "#072348",
+          "#163f75",
+          "#355e97",
+          "#547fba",
+          "#7ba1d5",
+          "#afc6e7",
+          "#e8eff9"
+        ]
+      },
+      "barra-inicio": {
+        "role": "primary",
+        "displayName": "Degradado de barra (inicio)",
+        "canonical": "#0c0c46",
+        "oklch": "oklch(20.8% 0.104 272.8)",
+        "tonalRamp": [
+          "#06091e",
+          "#181f49",
+          "#2e3976",
+          "#4a5898",
+          "#6978bb",
+          "#8c9bd6",
+          "#b8c3e8",
+          "#ebeef9"
+        ]
+      },
+      "barra-medio": {
+        "role": "primary",
+        "displayName": "Degradado de barra (medio)",
+        "canonical": "#0e0c52",
+        "oklch": "oklch(22.5% 0.120 272.4)",
+        "tonalRamp": [
+          "#050820",
+          "#171e4e",
+          "#2c377e",
+          "#4756a1",
+          "#6577c4",
+          "#889adf",
+          "#b6c2ed",
+          "#eaeefa"
+        ]
+      },
+      "barra-fin": {
+        "role": "primary",
+        "displayName": "Degradado de barra (fin)",
+        "canonical": "#0c1a54",
+        "oklch": "oklch(25.1% 0.107 267.3)",
+        "tonalRamp": [
+          "#04091e",
+          "#13204a",
+          "#273b77",
+          "#435a9a",
+          "#617abd",
+          "#859dd8",
+          "#b4c4e9",
+          "#eaeef9"
+        ]
+      },
+      "celeste": {
+        "role": "neutral",
+        "displayName": "Celeste de trabajo",
+        "canonical": "#f0f7ff",
+        "oklch": "oklch(97.3% 0.013 251.6)",
+        "tonalRamp": [
+          "#090b0d",
+          "#212429",
+          "#3b4047",
+          "#585e65",
+          "#787e85",
+          "#999fa5",
+          "#c1c4c8",
+          "#edeef0"
+        ]
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Blanco superficie",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "acento": {
+        "role": "secondary",
+        "displayName": "Cian fuerte",
+        "canonical": "#0369a1",
+        "oklch": "oklch(50.0% 0.119 242.7)",
+        "tonalRamp": [
+          "#000c1f",
+          "#00264b",
+          "#004378",
+          "#00639b",
+          "#2f84be",
+          "#62a6d9",
+          "#a2cae9",
+          "#e5f0f9"
+        ]
+      },
+      "cian-luz": {
+        "role": "secondary",
+        "displayName": "Cian luz",
+        "canonical": "#7dd3fc",
+        "oklch": "oklch(82.8% 0.101 230.3)",
+        "tonalRamp": [
+          "#000e1a",
+          "#002941",
+          "#00476a",
+          "#00678c",
+          "#2d88ae",
+          "#62a9ca",
+          "#a2cbe0",
+          "#e5f1f6"
+        ]
+      },
+      "naranja": {
+        "role": "tertiary",
+        "displayName": "Naranja de atención",
+        "canonical": "#fa623c",
+        "oklch": "oklch(68.6% 0.194 35.1)",
+        "tonalRamp": [
+          "#240000",
+          "#560000",
+          "#8a0000",
+          "#b01000",
+          "#d74117",
+          "#f37252",
+          "#fdad98",
+          "#ffe8e2"
+        ]
+      },
+      "naranja-oscuro": {
+        "role": "tertiary",
+        "displayName": "Naranja oscuro",
+        "canonical": "#b8381a",
+        "oklch": "oklch(52.7% 0.169 34.2)",
+        "tonalRamp": [
+          "#220000",
+          "#510000",
+          "#820000",
+          "#a82703",
+          "#ce4d30",
+          "#ea795f",
+          "#f7b09f",
+          "#fee9e4"
+        ]
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "Verde correcto",
+        "canonical": "#16a34a",
+        "oklch": "oklch(62.7% 0.170 149.2)",
+        "tonalRamp": [
+          "#001200",
+          "#003200",
+          "#005500",
+          "#00751b",
+          "#00973f",
+          "#52b76b",
+          "#9cd4a6",
+          "#e4f3e6"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Rojo error",
+        "canonical": "#dc2626",
+        "oklch": "oklch(57.7% 0.215 27.3)",
+        "tonalRamp": [
+          "#250000",
+          "#580000",
+          "#8c0000",
+          "#b3000b",
+          "#db3833",
+          "#f76d61",
+          "#ffaaa0",
+          "#ffe8e4"
+        ]
+      },
+      "fondo-oscuro": {
+        "role": "neutral",
+        "displayName": "Pizarra fondo",
+        "canonical": "#0b1220",
+        "oklch": "oklch(18.3% 0.031 263.4)",
+        "tonalRamp": [
+          "#080b11",
+          "#1e242f",
+          "#374050",
+          "#555e70",
+          "#747e90",
+          "#969faf",
+          "#bfc4cf",
+          "#edeef1"
+        ]
+      },
+      "superficie-oscuro": {
+        "role": "neutral",
+        "displayName": "Pizarra superficie",
+        "canonical": "#141d2f",
+        "oklch": "oklch(23.2% 0.037 263.4)",
+        "tonalRamp": [
+          "#080b12",
+          "#1d2432",
+          "#354054",
+          "#535e73",
+          "#727e94",
+          "#949fb3",
+          "#bec4d1",
+          "#eceef2"
+        ]
+      },
+      "texto-oscuro": {
+        "role": "neutral",
+        "displayName": "Pizarra texto",
+        "canonical": "#e2e8f0",
+        "oklch": "oklch(92.9% 0.013 255.5)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#212429",
+          "#3b4046",
+          "#595e65",
+          "#787e85",
+          "#9a9fa5",
+          "#c1c4c8",
+          "#eeeef0"
+        ]
+      },
+      "titulo-oscuro": {
+        "role": "neutral",
+        "displayName": "Pizarra título",
+        "canonical": "#f8fafc",
+        "oklch": "oklch(98.4% 0.003 247.9)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232425",
+          "#3e4041",
+          "#5c5e5f",
+          "#7c7d7f",
+          "#9d9ea0",
+          "#c3c4c5",
+          "#eeeeef"
+        ]
+      },
+      "principal-oscuro": {
+        "role": "primary",
+        "displayName": "Azul principal oscuro",
+        "canonical": "#0284c7",
+        "oklch": "oklch(58.8% 0.139 242.0)",
+        "tonalRamp": [
+          "#000c21",
+          "#002650",
+          "#004381",
+          "#0063a4",
+          "#0485c8",
+          "#53a7e2",
+          "#9bcaef",
+          "#e3f1fb"
+        ]
+      },
+      "ok-oscuro": {
+        "role": "status",
+        "displayName": "Verde correcto (oscuro)",
+        "canonical": "#4ade80",
+        "oklch": "oklch(80.0% 0.182 151.7)",
+        "tonalRamp": [
+          "#001300",
+          "#003300",
+          "#005700",
+          "#00771d",
+          "#009a40",
+          "#40b96b",
+          "#96d6a6",
+          "#e2f4e6"
+        ]
+      },
+      "error-oscuro": {
+        "role": "status",
+        "displayName": "Rojo error (oscuro)",
+        "canonical": "#f87171",
+        "oklch": "oklch(71.1% 0.166 22.2)",
+        "tonalRamp": [
+          "#210001",
+          "#500004",
+          "#820010",
+          "#a7242f",
+          "#cd4a4e",
+          "#ea7775",
+          "#f7afab",
+          "#fee9e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cifra grande de las tarjetas de estado (28 px en celular)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de página (24 px en celular)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Título de ventana."
+      },
+      "title-sm": {
+        "displayName": "Title chico",
+        "purpose": "Título de tarjeta."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto base, campos y botones (en 600)."
+      },
+      "body-sm": {
+        "displayName": "Body chico",
+        "purpose": "Celdas de tabla, ítems del menú, filas de stock."
+      },
+      "label": {
+        "displayName": "Etiqueta de dato",
+        "purpose": "Cabeceras de tabla, etiquetas de campo y de tarjeta, en mayúsculas."
+      },
+      "pill": {
+        "displayName": "Píldora",
+        "purpose": "Texto de las píldoras de estado."
+      },
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "Logo DAKAR CAR en la barra superior."
+      }
+    },
+    "themes": {
+      "claro": {
+        "selector": ":root",
+        "--t-fondo": "#f0f7ff",
+        "--t-superficie": "#ffffff",
+        "--t-texto": "#01002a",
+        "--t-titulo": "#010158",
+        "--t-acento": "#0369a1",
+        "--t-principal": "#010158",
+        "--ok": "#16a34a",
+        "--error": "#dc2626",
+        "--atencion": "#b8381a",
+        "--sombra-tinte": "1 0 88"
+      },
+      "oscuro": {
+        "selector": ":root[data-tema='oscuro']",
+        "--t-fondo": "#0b1220",
+        "--t-superficie": "#141d2f",
+        "--t-texto": "#e2e8f0",
+        "--t-titulo": "#f8fafc",
+        "--t-acento": "#7dd3fc",
+        "--t-principal": "#0284c7",
+        "--ok": "#4ade80",
+        "--error": "#f87171",
+        "--atencion": "#fa623c",
+        "--sombra-tinte": "0 0 0"
+      }
+    },
+    "derivedColors": [
+      {
+        "name": "--border",
+        "value": "color-mix(in srgb, var(--t-titulo) 10%, transparent)"
+      },
+      {
+        "name": "--border2",
+        "value": "color-mix(in srgb, var(--t-titulo) 20%, transparent)"
+      },
+      {
+        "name": "--muted",
+        "value": "color-mix(in srgb, var(--t-texto) 60%, var(--t-superficie))"
+      },
+      {
+        "name": "--surface2",
+        "value": "color-mix(in srgb, var(--t-titulo) 4%, var(--t-superficie))"
+      },
+      {
+        "name": "--accent-dim",
+        "value": "color-mix(in srgb, var(--t-acento) 11%, transparent)"
+      },
+      {
+        "name": "--orange-dim",
+        "value": "color-mix(in srgb, var(--naranja) 13%, transparent)"
+      },
+      {
+        "name": "--green-dim / --red-dim",
+        "value": "color-mix(in srgb, var(--ok|--error) 10%, transparent)"
+      }
+    ],
+    "gradients": [
+      {
+        "name": "barra",
+        "value": "linear-gradient(90deg, #0c0c46, #0e0c52 45%, #0c1a54 82%, #0c0c46)",
+        "dark": "linear-gradient(90deg, #0f172a, #111a30 45%, #122038 82%, #0f172a)",
+        "purpose": "Barra superior."
+      },
+      {
+        "name": "menu",
+        "value": "linear-gradient(180deg, #0c0c46 0%, #0e0c52 55%, #0c1a54 100%)",
+        "dark": "linear-gradient(180deg, #0f172a 0%, #111a30 55%, #122038 100%)",
+        "purpose": "Menú lateral."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "anillo-contenedor",
+        "value": "0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05)",
+        "purpose": "Tarjetas, novedades, categorías de stock, buscador y selector."
+      },
+      {
+        "name": "contorno-interior",
+        "value": "inset 0 0 0 1px color-mix(in srgb, var(--t-titulo) 20%, transparent)",
+        "purpose": "Botón fantasma y chips de filtro."
+      },
+      {
+        "name": "contacto-principal",
+        "value": "0 1px 2px rgb(var(--sombra-tinte) / 0.15)",
+        "purpose": "Botón principal."
+      },
+      {
+        "name": "ventana",
+        "value": "0 0 0 1px var(--border), 0 28px 60px -24px rgb(var(--sombra-tinte) / 0.55)",
+        "purpose": "Ventanas modales."
+      },
+      {
+        "name": "flotante",
+        "value": "0 16px 36px -12px rgb(0 0 0 / 0.4)",
+        "purpose": "Aviso (toast) y cajón del menú en celular (16px 0 36px -12px)."
+      },
+      {
+        "name": "halo-foco-campo",
+        "value": "0 0 0 4px color-mix(in srgb, var(--t-acento) 15%, transparent)",
+        "purpose": "Foco de campos de formulario."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-suave",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Curva única de entrada: ventanas, avisos, páginas, cajón, chevrons, botón Agregar."
+      },
+      {
+        "name": "salida",
+        "value": "0.18s ease-in",
+        "purpose": "Salida de ventanas y avisos, más rápida que la entrada."
+      },
+      {
+        "name": "ventana-entrada",
+        "value": "0.35s; desde translateY(8px) scale(0.96) blur(6px)",
+        "purpose": "Ventana que entra creciendo de desenfocada a nítida."
+      },
+      {
+        "name": "aviso-entrada",
+        "value": "0.3s; desde translateY(16px) scale(0.96) blur(6px); barra de progreso 6s linear",
+        "purpose": "Toast abajo a la derecha."
+      },
+      {
+        "name": "pagina",
+        "value": "0.7s; desde translateY(14px) y opacidad 0",
+        "purpose": "Aparición de cada página."
+      },
+      {
+        "name": "hover",
+        "value": "0.2s",
+        "purpose": "Cambios de color, fondo y borde."
+      },
+      {
+        "name": "pulsacion",
+        "value": "0.15s scale(0.95)",
+        "purpose": "Respuesta al pulsar controles."
+      },
+      {
+        "name": "temblor",
+        "value": "0.45s",
+        "purpose": "Ventana que rechaza una validación."
+      },
+      {
+        "name": "tema",
+        "value": "view-transition 0.35s ease-in-out",
+        "purpose": "Fundido de toda la pantalla al cambiar de tema."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation/transition: none",
+        "purpose": "Con prefers-reduced-motion se apaga todo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px",
+        "purpose": "Calendario a una columna."
+      },
+      {
+        "name": "celular",
+        "value": "768px",
+        "purpose": "Menú como cajón, formularios y detalle a una columna, filas-tarjeta."
+      },
+      {
+        "name": "celular-chico",
+        "value": "540px",
+        "purpose": "Acciones a todo el ancho, interruptor sólo ícono, toast de borde a borde."
+      }
+    ],
+    "icons": {
+      "source": "Tabler Icons (MIT), /vendor/iconos.css generado por scripts/build-assets.js",
+      "technique": "mask-image con background-color: currentColor, 1em"
+    }
+  },
+  "components": [
+    {
+      "name": "Botón principal «Agregar»",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de la pantalla; el punto blanco se expande y muestra un + que gira.",
+      "html": "<button class=\"ds-btn ds-btn-agregar\">Agregar <span class=\"ds-circ\"><span class=\"ds-punto\"></span><span class=\"ds-mas\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5l0 14\"/><path d=\"M5 12l14 0\"/></svg></span></span></button>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:0;font:600 14px/1.2 'Poppins','Segoe UI',system-ui,sans-serif;cursor:pointer;transition:filter .2s,background .2s,transform .15s}.ds-btn:active{transform:scale(.95)}.ds-btn:focus-visible{outline:2px solid var(--t-acento);outline-offset:2px}.ds-btn-agregar{background:var(--t-principal);color:#fff;box-shadow:0 1px 2px rgb(1 0 88/.15);padding:0 6px 0 18px;gap:10px}.ds-circ{position:relative;width:28px;height:28px;display:grid;place-items:center}.ds-punto{position:absolute;inset:0;border-radius:999px;background:#fff;transform:scale(.28);transition:transform .3s var(--ease-suave)}.ds-mas{position:relative;display:grid;color:var(--t-principal);transform:scale(0);transition:transform .3s var(--ease-suave)}.ds-btn-agregar:hover .ds-punto,.ds-btn-agregar:focus-visible .ds-punto{transform:scale(1)}.ds-btn-agregar:hover .ds-mas,.ds-btn-agregar:focus-visible .ds-mas{transform:scale(1) rotate(90deg)}"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria: superficie blanca con contorno interior.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\"/><path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\"/></svg> Actualizar</button>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:0;font:600 14px/1.2 'Poppins','Segoe UI',system-ui,sans-serif;cursor:pointer;transition:filter .2s,background .2s,transform .15s}.ds-btn:active{transform:scale(.95)}.ds-btn:focus-visible{outline:2px solid var(--t-acento);outline-offset:2px}.ds-btn-ghost{background:var(--t-superficie);color:var(--t-titulo);box-shadow:inset 0 0 0 1px var(--border2)}.ds-btn-ghost:hover{background:var(--t-fondo)}"
+    },
+    {
+      "name": "Botón de ícono",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Círculo de 32 px para acciones por fila.",
+      "html": "<span style=\"display:flex;gap:6px\"><button class=\"ds-icon-btn\" aria-label=\"Editar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1\"/><path d=\"M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z\"/><path d=\"M16 5l3 3\"/></svg></button><button class=\"ds-icon-btn ds-danger\" aria-label=\"Eliminar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7l16 0\"/><path d=\"M10 11l0 6\"/><path d=\"M14 11l0 6\"/><path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\"/><path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\"/></svg></button></span>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-icon-btn{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:999px;background:none;border:1px solid color-mix(in srgb,var(--t-titulo) 15%,transparent);color:color-mix(in srgb,var(--t-texto) 55%,transparent);cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s}.ds-icon-btn:hover{border-color:color-mix(in srgb,var(--t-acento) 50%,transparent);background:color-mix(in srgb,var(--t-acento) 10%,transparent);color:var(--t-acento)}.ds-icon-btn:active{transform:scale(.95)}.ds-icon-btn:focus-visible{outline:2px solid var(--t-acento);outline-offset:2px}.ds-danger{border-color:color-mix(in srgb,var(--error) 30%,transparent);background:color-mix(in srgb,var(--error) 10%,transparent);color:var(--error)}.ds-danger:hover{border-color:color-mix(in srgb,var(--error) 30%,transparent);background:color-mix(in srgb,var(--error) 18%,transparent);color:var(--error)}"
+    },
+    {
+      "name": "Campo de formulario",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Campo de 42 px, radio 12 px, con etiqueta de dato encima.",
+      "html": "<label class=\"ds-fg\"><span class=\"ds-label\">Patente</span><input class=\"ds-input\" placeholder=\"AE123FG\"></label>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-fg{display:flex;flex-direction:column;gap:7px;font-family:'Poppins','Segoe UI',system-ui,sans-serif}.ds-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--t-titulo) 70%,transparent)}.ds-input{height:42px;background:var(--t-superficie);border:1px solid var(--border2);border-radius:12px;color:var(--t-texto);font:400 14px 'Poppins','Segoe UI',system-ui,sans-serif;padding:0 12px;outline:none;box-shadow:0 1px 2px rgb(0 0 0/.04);transition:border-color .2s,box-shadow .2s}.ds-input:focus{border-color:var(--t-acento);box-shadow:0 0 0 4px color-mix(in srgb,var(--t-acento) 15%,transparent)}"
+    },
+    {
+      "name": "Buscador",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Píldora de 42 px con anillo y lupa.",
+      "html": "<span class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\"/><path d=\"M21 21l-6 -6\"/></svg><input class=\"ds-search-input\" placeholder=\"Buscar patente o nro. de siniestro\"></span>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-search{position:relative;display:inline-block}.ds-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.ds-search-input{height:42px;width:340px;max-width:100%;padding:0 18px 0 44px;background:var(--t-superficie);border:0;border-radius:999px;box-shadow:0 0 0 1px var(--border),0 1px 2px rgb(0 0 0/.05);color:var(--t-texto);font:400 14px 'Poppins','Segoe UI',system-ui,sans-serif;outline:none;transition:box-shadow .2s}.ds-search-input:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--t-acento) 45%,transparent)}"
+    },
+    {
+      "name": "Chips de filtro",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Filtros en píldora de 34 px; el activo en principal.",
+      "html": "<span style=\"display:flex;gap:10px\"><button class=\"ds-chip ds-active\">Todos</button><button class=\"ds-chip\">Pendientes</button></span>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-chip{height:34px;padding:0 16px;border-radius:999px;font:500 13px 'Poppins','Segoe UI',system-ui,sans-serif;border:0;background:var(--t-superficie);box-shadow:inset 0 0 0 1px var(--border2);color:var(--t-texto);cursor:pointer;transition:background .2s,color .2s,transform .15s}.ds-chip:hover{background:var(--t-fondo)}.ds-chip:active{transform:scale(.95)}.ds-chip:focus-visible{outline:2px solid var(--t-acento);outline-offset:2px}.ds-chip.ds-active{background:var(--t-principal);color:#fff;box-shadow:none}"
+    },
+    {
+      "name": "Píldoras de estado",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Estado del vehículo: color al 9-13 % de fondo y texto en el mismo color.",
+      "html": "<span style=\"display:flex;gap:8px;flex-wrap:wrap\"><span class=\"ds-pill ds-att\">Esperando seguro</span><span class=\"ds-pill ds-anil\">Con orden de trabajo</span><span class=\"ds-pill ds-acc\">En proceso</span><span class=\"ds-pill ds-ok\">Listo para entregar</span><span class=\"ds-pill ds-gray\">Entregado</span></span>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font:600 11.5px/1.5 'Poppins','Segoe UI',system-ui,sans-serif;white-space:nowrap}.ds-att{background:color-mix(in srgb,var(--naranja) 13%,transparent);color:var(--atencion)}.ds-anil{background:color-mix(in srgb,var(--t-titulo) 9%,transparent);color:var(--t-titulo)}.ds-acc{background:color-mix(in srgb,var(--t-acento) 11%,transparent);color:var(--t-acento)}.ds-ok{background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok)}.ds-gray{background:color-mix(in srgb,var(--t-texto) 7%,transparent);color:var(--muted)}"
+    },
+    {
+      "name": "Tarjeta de estado",
+      "kind": "card",
+      "refersTo": "stat-card",
+      "description": "Contenedor de 16 px con anillo; etiqueta de dato y cifra Display.",
+      "html": "<div class=\"ds-stat\"><div class=\"ds-stat-label\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5\"/></svg> En taller</div><div class=\"ds-stat-val\">5</div></div>",
+      "css": ":host{--t-fondo:#f0f7ff;--t-superficie:#fff;--t-texto:#01002a;--t-titulo:#010158;--t-acento:#0369a1;--t-principal:#010158;--ok:#16a34a;--error:#dc2626;--atencion:#b8381a;--naranja:#fa623c;--cian-luz:#7dd3fc;--ease-suave:cubic-bezier(0.22,1,0.36,1);--border:color-mix(in srgb,var(--t-titulo) 10%,transparent);--border2:color-mix(in srgb,var(--t-titulo) 20%,transparent);--muted:color-mix(in srgb,var(--t-texto) 60%,var(--t-superficie))}.ds-stat{background:var(--t-superficie);border-radius:16px;box-shadow:0 0 0 1px var(--border),0 1px 2px rgb(0 0 0/.05);padding:20px 22px;font-family:'Poppins','Segoe UI',system-ui,sans-serif;width:220px}.ds-stat-label{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--t-titulo) 70%,transparent);margin-bottom:12px}.ds-stat-label svg{width:15px;height:15px;color:var(--t-acento)}.ds-stat-val{font-size:34px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--t-titulo);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Menú lateral",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Marco añil en degradado; ítems en píldora, activo con cian luz.",
+      "html": "<nav class=\"ds-nav\"><div class=\"ds-nav-sec\">Gestión</div><a class=\"ds-nav-item ds-on\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/><path d=\"M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5\"/></svg> Vehículos</a><a class=\"ds-nav-item\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/><path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/></svg> Clientes</a></nav>",
+      "css": ".ds-nav{background:linear-gradient(180deg,#0c0c46 0%,#0e0c52 55%,#0c1a54 100%);color:rgb(255 255 255/.72);padding:12px 0;width:236px;display:flex;flex-direction:column;gap:2px;font-family:'Poppins','Segoe UI',system-ui,sans-serif}.ds-nav-sec{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgb(255 255 255/.4);padding:18px 26px 6px}.ds-nav-item{display:flex;align-items:center;gap:12px;margin:0 12px;padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:500;color:inherit;text-decoration:none;transition:background .2s,color .2s}.ds-nav-item svg{width:18px;height:18px}.ds-nav-item:hover{color:#fff;background:rgb(255 255 255/.07)}.ds-nav-item:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}.ds-on{color:#fff;background:rgb(125 211 252/.15)}.ds-on svg{color:#7dd3fc}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El tablero del jefe de taller",
+    "overview": "DakarCar es una herramienta de trabajo que se usa con las manos ocupadas: en la PC de la oficina y en el celular, parado al lado del auto. El sistema separa sin ambigüedad dos zonas. El marco (barra superior de 64 px y menú lateral de 236 px) es azul añil profundo, en degradado apenas perceptible: es la zona para recorrer. El área de trabajo es celeste muy claro con superficies blancas: es la zona para trabajar. En modo oscuro el mismo esquema pasa a pizarra azulada, y el marco se funde un tono por encima del fondo.\n\nEl lenguaje visual proviene de la «Guía de diseño DAC» que aportó el usuario: roles de color con modo claro y oscuro, Poppins servida localmente, cuatro formas de borde, una sola curva de movimiento e íconos Tabler como máscaras CSS locales. De la guía se toma el lenguaje, no la identidad: la marca es DAKAR CAR, con «CAR» en celeste luz, y no aparecen nombres ni pie del DAC.\n\nLa densidad es media: tablas de 13,5 px con filas de 12 px de relleno, tarjetas con anillo fino en lugar de bordes gruesos, y un solo botón principal por pantalla. El color fuerte está reservado al estado de cada auto: las píldoras de estado y los días de demora son lo que se lee primero. Se rechaza en forma explícita el tablero oscuro genérico con acento amarillo que la app tenía antes.",
+    "keyCharacteristics": [
+      "Marco añil para navegar, área celeste y blanca para trabajar.",
+      "Todo color de la zona de trabajo sale de un rol (`--t-*`) o de un alias derivado con `color-mix`, nunca de un hex suelto.",
+      "Una sola familia, Poppins, de 300 a 700, con cifras tabulares en datos.",
+      "Cuatro formas: contenedor 16 px, control píldora, botón de ícono en círculo de 32 px, campo 12 px.",
+      "Movimiento con una curva de salida suave (`cubic-bezier(0.22, 1, 0.36, 1)`): las cosas entran lento y salen rápido.",
+      "Naranja solo para atención o pendiente; rojo y verde solo para estados y avisos."
+    ],
+    "rules": [
+      {
+        "name": "La regla de azul para recorrer, claro para trabajar",
+        "body": "El marco (barra y menú) es añil y lleva texto blanco a 55-75 % de opacidad; el área de trabajo es celeste con superficies blancas. No se mezclan: ninguna tarjeta de trabajo va en añil, y el menú nunca va en blanco.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de los roles",
+        "body": "En la zona de trabajo todo color viene de un rol `--t-*`, de un estado (`--ok`, `--error`, `--atencion`) o de un alias derivado con `color-mix`. Los alias heredados (`--bg`, `--surface`, `--accent`, `--red`, etc.) existen sólo para el JavaScript y apuntan a los roles. Un hex nuevo en la zona de trabajo es un error.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla del naranja que avisa",
+        "body": "El naranja marca lo que alguien tiene que atender: urgente, seguimiento, reclamo pendiente, la campana con novedades. No es un color de marca ni de decoración.",
+        "section": "colors"
+      },
+      {
+        "name": "La regla de una sola voz",
+        "body": "Poppins para todo, incluidas patentes, fechas y cantidades. Los datos numéricos llevan `font-variant-numeric: tabular-nums`, no otra familia.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla de la etiqueta de dato",
+        "body": "La mayúscula espaciada de 10 px rotula un dato o una columna (y las secciones del menú). Nunca va encima de un título de página como antetítulo.",
+        "section": "typography"
+      },
+      {
+        "name": "La regla del anillo",
+        "body": "Un contenedor de trabajo se dibuja con anillo de 1 px, no con borde grueso ni con sombra difusa. Si algo proyecta una sombra larga es porque está por encima de la página.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** tomar todo color de la zona de trabajo de un rol `--t-*`, de un estado o de un `color-mix` sobre ellos, para que el modo oscuro funcione solo.",
+      "**Do** mantener el marco en el degradado añil y el trabajo sobre celeste (`#f0f7ff`) y blanco.",
+      "**Do** usar las cuatro formas con su dueño: 16 px contenedor, píldora control, círculo de 32 px para íconos, 12 px campo.",
+      "**Do** dibujar contenedores con el anillo de 1 px (`0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 0.05)`) y reservar la sombra larga a ventana, aviso y cajón.",
+      "**Do** animar entradas con `cubic-bezier(0.22, 1, 0.36, 1)` y salidas más cortas (0,18 s `ease-in`).",
+      "**Do** usar íconos Tabler de `/vendor/iconos.css` (máscara CSS con `currentColor`) y Poppins de `/vendor/fonts/`; todo servido localmente.",
+      "**Do** poner cifras tabulares en patentes, fechas, días y cantidades.",
+      "**Do** dejar un solo botón principal por pantalla."
+    ],
+    "donts": [
+      "**Don't** escribir un hex nuevo en la zona de trabajo ni colores que no cambien con el tema.",
+      "**Don't** usar naranja como decoración: sólo para atención, pendiente o urgente.",
+      "**Don't** usar rojo o verde fuera de estados y avisos.",
+      "**Don't** volver al tablero oscuro genérico con acento amarillo.",
+      "**Don't** usar nombres, marcas ni el pie del DAC: la guía aporta el lenguaje visual, la identidad es DakarCar.",
+      "**Don't** usar `alert()`, `confirm()` ni ventanas nativas: toda confirmación va en la ventana del sistema y todo aviso en el toast.",
+      "**Don't** cargar fuentes ni íconos desde un CDN, ni usar fuentes de íconos o emojis como íconos.",
+      "**Don't** poner la etiqueta mayúscula de 10 px como antetítulo sobre un título de página.",
+      "**Don't** dar esquinas rectas a un control ni bordes gruesos a una tarjeta."
+    ]
+  }
+}
