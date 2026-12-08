@@ -1203,6 +1203,7 @@
               <option value="esperando_seguro">Esperando seguro</option>
               <option value="aprobado">Con orden de trabajo</option>
               <option value="reclamar_franquicia">Reclamar franquicia</option>
+              <option value="alexis_palombarani">Alexis Palombarani</option>
               <option value="facturado">Facturado</option>
               <option value="rechazado">Rechazado</option>
               <option value="listo">Listo para entregar</option>
@@ -1445,6 +1446,7 @@
                 <option value="esperando_seguro">Esperando seguro</option>
                 <option value="aprobado">Con orden de trabajo</option>
                 <option value="reclamar_franquicia">Reclamar franquicia</option>
+                <option value="alexis_palombarani">Alexis Palombarani</option>
                 <option value="facturado">Facturado</option>
                 <option value="rechazado">Rechazado</option>
                 <option value="listo">Listo para entregar</option>
@@ -1664,11 +1666,11 @@
           <div class="fg">
             <label>COLOR</label>
             <div id="ev-color-picker" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px">
-              <button type="button" class="ev-color-btn active" data-color="accent" style="background:#0ea5e9" title="Celeste" aria-label="Celeste" onclick="selectEvColor('accent', this)"></button>
+              <button type="button" class="ev-color-btn active" data-color="accent" style="background:#c2410c" title="Naranja" aria-label="Naranja" onclick="selectEvColor('accent', this)"></button>
               <button type="button" class="ev-color-btn" data-color="blue" style="background:#3b5bdb" title="Añil" aria-label="Añil" onclick="selectEvColor('blue', this)"></button>
               <button type="button" class="ev-color-btn" data-color="green" style="background:#16a34a" title="Verde" aria-label="Verde" onclick="selectEvColor('green', this)"></button>
               <button type="button" class="ev-color-btn" data-color="red" style="background:#dc2626" title="Rojo" aria-label="Rojo" onclick="selectEvColor('red', this)"></button>
-              <button type="button" class="ev-color-btn" data-color="orange" style="background:#fa623c" title="Naranja" aria-label="Naranja" onclick="selectEvColor('orange', this)"></button>
+              <button type="button" class="ev-color-btn" data-color="orange" style="background:#f59e0b" title="Ámbar" aria-label="Ámbar" onclick="selectEvColor('orange', this)"></button>
             </div>
           </div>
         </div>
@@ -1730,11 +1732,11 @@
           <div class="fg">
             <label>COLOR DEL ÍTEM</label>
             <div class="item-color-picker" id="sitem-color-picker">
-              <button type="button" class="item-color-btn selected" data-color="accent" style="background:#0ea5e9" title="Celeste" aria-label="Celeste" onclick="selectItemColor('accent',this)"></button>
+              <button type="button" class="item-color-btn selected" data-color="accent" style="background:#c2410c" title="Naranja" aria-label="Naranja" onclick="selectItemColor('accent',this)"></button>
               <button type="button" class="item-color-btn" data-color="blue" style="background:#3b5bdb" title="Añil" aria-label="Añil" onclick="selectItemColor('blue',this)"></button>
               <button type="button" class="item-color-btn" data-color="green" style="background:#16a34a" title="Verde" aria-label="Verde" onclick="selectItemColor('green',this)"></button>
               <button type="button" class="item-color-btn" data-color="red" style="background:#dc2626" title="Rojo" aria-label="Rojo" onclick="selectItemColor('red',this)"></button>
-              <button type="button" class="item-color-btn" data-color="orange" style="background:#fa623c" title="Naranja" aria-label="Naranja" onclick="selectItemColor('orange',this)"></button>
+              <button type="button" class="item-color-btn" data-color="orange" style="background:#f59e0b" title="Ámbar" aria-label="Ámbar" onclick="selectItemColor('orange',this)"></button>
             </div>
           </div>
         </div>
@@ -1941,6 +1943,7 @@
         esperando_seguro: { label: 'Esperando seguro', cls: 'pill-orange', icon: 'ti-phone-call' },
         aprobado: { label: 'Con orden de trabajo', cls: 'pill-anil', icon: 'ti-circle-check' },
         reclamar_franquicia: { label: 'Reclamar franquicia', cls: 'pill-orange', icon: 'ti-alert-triangle' },
+        alexis_palombarani: { label: 'Alexis Palombarani', cls: 'pill-anil', icon: 'ti-users' },
         facturado: { label: 'Facturado', cls: 'pill-green', icon: 'ti-receipt' },
         rechazado: { label: 'Rechazado', cls: 'pill-red', icon: 'ti-x' },
         listo: { label: 'Listo para entregar', cls: 'pill-green', icon: 'ti-check' },
@@ -2739,7 +2742,7 @@
       let _selectedItemColor = 'accent';
 
       const EMPLEADOS = ['JUAN', 'PEDRO', 'GUSTI', 'MARIO', 'LUCAS'];
-      const colorVarsStock = { accent:'#0ea5e9', blue:'#3b5bdb', green:'#16a34a', red:'#dc2626', orange:'#fa623c' };
+      const colorVarsStock = { accent:'#c2410c', blue:'#3b5bdb', green:'#16a34a', red:'#dc2626', orange:'#f59e0b' };
 
       function fmtQty(cantidad) {
         const n = Number(cantidad);
@@ -3072,7 +3075,7 @@
       let editEventoId = null;
       let selectedEvColor = 'accent';
       const CAL_KEY = 'taller_eventos_v1';
-      const colorVars = { accent: '#0ea5e9', blue: '#3b5bdb', green: '#16a34a', red: '#dc2626', orange: '#fa623c' };
+      const colorVars = { accent: '#c2410c', blue: '#3b5bdb', green: '#16a34a', red: '#dc2626', orange: '#f59e0b' };
 
       function loadEventos() {
         try { return JSON.parse(localStorage.getItem(CAL_KEY) || '[]'); } catch { return []; }
