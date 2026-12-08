@@ -24,34 +24,34 @@
 
       :root {
         /* Identidad */
-        --noche: #01002a;
-        --profundo: #00122d;
-        --anil: #010158;
-        --anil-claro: #002a5e;
-        --celeste: #f0f7ff;
-        --cian-luz: #7dd3fc;
-        --cian: #38bdf8;
-        --cian-fuerte: #0369a1;
-        --naranja: #fa623c;
-        --naranja-oscuro: #b8381a;
+        --noche: #18181b;
+        --profundo: #27272a;
+        --anil: #18181b;
+        --anil-claro: #3f3f46;
+        --celeste: #f4f4f5;
+        --cian-luz: #fb923c;
+        --cian: #f97316;
+        --cian-fuerte: #c2410c;
+        --naranja: #f59e0b;
+        --naranja-oscuro: #b45309;
         --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
-        --barra: linear-gradient(90deg, #0c0c46, #0e0c52 45%, #0c1a54 82%, #0c0c46);
-        --menu: linear-gradient(180deg, #0c0c46 0%, #0e0c52 55%, #0c1a54 100%);
+        --barra: linear-gradient(90deg, #18181b, #202024 50%, #18181b);
+        --menu: linear-gradient(180deg, #18181b 0%, #1f1f23 55%, #232327 100%);
 
         /* Roles (claro) */
-        --t-fondo: #f0f7ff;
+        --t-fondo: #f4f4f5;
         --t-superficie: #ffffff;
-        --t-texto: #01002a;
-        --t-titulo: #010158;
-        --t-acento: #0369a1;
-        --t-principal: #010158;
-        --sombra-tinte: 1 0 88;
+        --t-texto: #18181b;
+        --t-titulo: #18181b;
+        --t-acento: #c2410c;
+        --t-principal: #c2410c;
+        --sombra-tinte: 24 24 27;
         color-scheme: light;
 
         /* Estados */
         --ok: #16a34a;
         --error: #dc2626;
-        --atencion: #b8381a;
+        --atencion: #b45309;
 
         /* Alias que usa el JavaScript en estilos en línea: apuntan a los roles */
         --bg: var(--t-fondo);
@@ -76,22 +76,22 @@
         --r: 16px;
       }
       :root[data-tema='oscuro'] {
-        --t-fondo: #0b1220;
-        --t-superficie: #141d2f;
-        --t-texto: #e2e8f0;
-        --t-titulo: #f8fafc;
-        --t-acento: #7dd3fc;
-        --t-principal: #0284c7;
-        --noche: #0b1220;
-        --profundo: #0f172a;
-        --anil: #1b2742;
-        --anil-claro: #273556;
-        --barra: linear-gradient(90deg, #0f172a, #111a30 45%, #122038 82%, #0f172a);
-        --menu: linear-gradient(180deg, #0f172a 0%, #111a30 55%, #122038 100%);
+        --t-fondo: #0f0f11;
+        --t-superficie: #1a1a1d;
+        --t-texto: #e4e4e7;
+        --t-titulo: #fafafa;
+        --t-acento: #fb923c;
+        --t-principal: #c2410c;
+        --noche: #0f0f11;
+        --profundo: #18181b;
+        --anil: #27272a;
+        --anil-claro: #3f3f46;
+        --barra: linear-gradient(90deg, #141416, #1a1a1d 50%, #141416);
+        --menu: linear-gradient(180deg, #141416 0%, #18181b 55%, #1c1c1f 100%);
         --sombra-tinte: 0 0 0;
         --ok: #4ade80;
         --error: #f87171;
-        --atencion: #fa623c;
+        --atencion: #fbbf24;
         color-scheme: dark;
       }
 
@@ -187,7 +187,7 @@
         height: 9px;
         border-radius: 999px;
         background: var(--naranja);
-        box-shadow: 0 0 0 2px #0e0c52;
+        box-shadow: 0 0 0 2px #18181b;
         display: none;
       }
       .interruptor {
@@ -589,7 +589,7 @@
       .toast i { font-size: 18px; flex-shrink: 0; }
       .toast.error { background: #dc2626; }
       .toast.info { background: var(--anil-claro); }
-      :root[data-tema='oscuro'] .toast.info { background: #0369a1; }
+      :root[data-tema='oscuro'] .toast.info { background: #c2410c; }
       .toast.show {
         opacity: 1;
         transform: none;
