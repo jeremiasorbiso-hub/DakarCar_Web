@@ -1354,7 +1354,7 @@
               <i class="ti ti-search"></i
               ><input
                 class="search-input"
-                placeholder="Buscar patente, modelo, cliente..."
+                placeholder="Buscar por patente, nro. de siniestro o modelo..."
                 id="veh-search"
                 oninput="debounceVeh()"
               />
@@ -1380,7 +1380,8 @@
                     <th>PATENTE</th>
                     <th>VEHÍCULO</th>
                     <th>FECHA DE PAGO</th>
-                    <th>ASEGURADORA</th>
+                    <th>COMPAÑÍA CLIENTE</th>
+                    <th>COMPAÑÍA TERCERO</th>
                     <th>ESTADO</th>
                     <th>DÍAS</th>
                     <th>ACCIONES</th>
@@ -1388,7 +1389,7 @@
                 </thead>
                 <tbody id="veh-tbody">
                   <tr>
-                    <td colspan="7" class="loading">Cargando...</td>
+                    <td colspan="8" class="loading">Cargando...</td>
                   </tr>
                 </tbody>
               </table>
@@ -1584,8 +1585,12 @@
           <div class="section-divider">DATOS DEL SINIESTRO</div>
           <div class="form-grid">
             <div class="fg">
-              <label>ASEGURADORA</label
+              <label>COMPAÑÍA CLIENTE</label
               ><input id="vf-aseguradora" placeholder="Federación Patronal" />
+            </div>
+            <div class="fg">
+              <label>COMPAÑÍA TERCERO</label
+              ><input id="vf-aseguradora-tercero" placeholder="La Segunda" />
             </div>
             <div class="fg">
               <label>NRO. SINIESTRO / PÓLIZA</label
@@ -1995,6 +2000,22 @@
         try { return JSON.parse(text); } catch { return {}; }
       }
 
+      // Escapa texto para insertarlo en HTML (contenido o atributos)
+      function escHtml(s) {
+        return String(s ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Fecha 'YYYY-MM-DD' en la hora local del navegador (toISOString usa UTC
+      // y después de las 21 hs en Argentina devuelve el día siguiente)
+      function fechaLocalStr(d = new Date()) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
       // ── NAVEGACIÓN ─────────────────────────────────────────────────────────────
       function updateMobileOverlay(open) {
         const overlay = document.getElementById('mobile-overlay');
@@ -2097,7 +2118,7 @@
       <div class="stat-card"><div class="stat-label"><i class="ti ti-alert-triangle"></i> ALERTAS ACTIVAS</div><div class="stat-val" style="color:var(--red)">${stats.alertas}</div></div>
     `;
 
-          const hoyStr = new Date().toISOString().split('T')[0];
+          const hoyStr = fechaLocalStr();
 
           // Mostrar cartel especial si alguna novedad tiene recordatorio HOY exacto
           const recordatoriosHoy = alertas.filter(a => a.recordatorio_fecha === hoyStr);
@@ -2293,11 +2314,11 @@
         const estado = document.getElementById('veh-filter-estado')?.value || '';
         let url = '/api/vehiculos?';
         if (q) url += `q=${encodeURIComponent(q)}&`;
-        if (estado) url += `estado=${estado}`;
+        if (estado) url += `estado=${encodeURIComponent(estado)}`;
         const list = await api(url).catch(() => []);
         document.getElementById('veh-tbody').innerHTML =
           list.length === 0
-            ? `<tr><td colspan="7" class="empty-state">Sin resultados</td></tr>`
+            ? `<tr><td colspan="8" class="empty-state">Sin resultados</td></tr>`
             : list
                 .map(
                   (v) => `
@@ -2309,11 +2330,12 @@
           </td>
           <td>${v.modelo}</td>
           <td>${v.fecha_pago ? new Date(v.fecha_pago + 'T00:00:00').toLocaleDateString('es-AR') : '<span style="color:var(--muted)">Sin registrar</span>'}</td>
-          <td style="font-size:12px;color:var(--muted)">${v.aseguradora || '—'}</td>
+          <td style="font-size:12px;color:var(--muted)">${escHtml(v.aseguradora) || '—'}</td>
+          <td style="font-size:12px;color:var(--muted)">${escHtml(v.aseguradora_tercero) || '—'}</td>
           <td>${estadoPill(v.estado)}</td>
           <td style="color:${diasColor(v.dias)};font-weight:500;font-family:var(--mono)">${mostrarDias(v)}</td>
           <td><div class="actions">
-            <button class="icon-btn" title="Documentación" onclick="openDocumentacion(${v.id}, ${JSON.stringify(v.ruta_documentacion || '')})"><i class="ti ti-folder"></i></button>
+            <button class="icon-btn" title="Documentación" onclick="openDocumentacion(${v.id}, ${escHtml(JSON.stringify(v.ruta_documentacion || ''))})"><i class="ti ti-folder"></i></button>
             <button class="icon-btn" title="Ver detalle" onclick="openDetalle(${v.id})"><i class="ti ti-eye"></i></button>
             <button class="icon-btn" title="Editar" onclick="editVehiculo(${v.id})"><i class="ti ti-edit"></i></button>
             <button class="icon-btn danger" title="Eliminar vehículo" onclick="eliminarVehiculo(${v.id})"><i class="ti ti-trash"></i></button>
@@ -2420,9 +2442,9 @@
       async function marcarEntregado(id) {
         if (!confirm('¿Confirmás que el vehículo fue entregado al cliente?')) return;
         try {
-          const veh = await api(`/api/vehiculos/${id}`).catch(() => null);
-          if (!veh) return showToast('No se encontró el vehículo', 'error');
-          await api(`/api/vehiculos/${id}`, { method: 'PUT', body: { ...veh, estado: 'entregado', en_taller: 'no' } });
+          // Sólo se mandan los campos que cambian (antes se mandaba el objeto entero,
+          // con campos calculados como cliente_nombre/dias que no son columnas)
+          await api(`/api/vehiculos/${id}`, { method: 'PUT', body: { estado: 'entregado', en_taller: 'no' } });
           showToast('Vehículo entregado — estado actualizado a Entregado ✓', 'success');
           renderEntrega();
           // If dashboard is in background, it will refresh next time
@@ -2454,8 +2476,11 @@
       <div class="detail-field"><div class="detail-field-label">AUTO EN TALLER</div><div class="detail-field-val">${v.en_taller === 'si' ? '<span class="pill pill-green">Sí</span>' : '<span class="pill pill-orange">No — trae al terminar</span>'}</div></div>
       
       <div class="detail-field full" style="border: 1px solid var(--accent); background: var(--surface);">
-        <div class="detail-field-label" style="color: var(--accent);">ASEGURADORA / CASO ACTIVO</div>
-        <div class="detail-field-val">${v.aseguradora || '—'} &nbsp;·&nbsp; <span class="mono">${v.nro_siniestro || 'Particular'}</span></div>
+        <div class="detail-field-label" style="color: var(--accent);">COMPAÑÍAS / CASO ACTIVO</div>
+        <div class="detail-field-val">
+          Cliente: ${escHtml(v.aseguradora) || '—'} &nbsp;·&nbsp; Tercero: ${escHtml(v.aseguradora_tercero) || '—'}
+          &nbsp;·&nbsp; <span class="mono">${escHtml(v.nro_siniestro) || 'Particular'}</span>
+        </div>
       </div>
       
       <div class="detail-field full"><div class="detail-field-label">ESTADO</div><div class="detail-field-val">${estadoPill(v.estado)} &nbsp; <span style="color:${diasColor(v.dias)};font-family:var(--mono);font-size:12px">${v.estado === 'entregado' ? '' : v.dias + ' días en el sistema'}</span></div></div>
@@ -2515,6 +2540,7 @@
           'vf-color',
           'vf-km',
           'vf-aseguradora',
+          'vf-aseguradora-tercero',
           'vf-siniestro',
           'vf-fecha-pago',
           'vf-trabajo',
@@ -2550,6 +2576,7 @@
         document.getElementById('vf-km').value = v.km_ingreso || '';
         document.getElementById('vf-cliente').value = v.cliente_id || '';
         document.getElementById('vf-aseguradora').value = v.aseguradora || '';
+        document.getElementById('vf-aseguradora-tercero').value = v.aseguradora_tercero || '';
         document.getElementById('vf-siniestro').value = v.nro_siniestro || '';
         document.getElementById('vf-fecha-pago').value = v.fecha_pago || '';
         document.getElementById('vf-estado').value = v.estado;
@@ -2570,6 +2597,7 @@
           km_ingreso: document.getElementById('vf-km').value || null,
           cliente_id: document.getElementById('vf-cliente').value || null,
           aseguradora: document.getElementById('vf-aseguradora').value.trim(),
+          aseguradora_tercero: document.getElementById('vf-aseguradora-tercero').value.trim() || null,
           nro_siniestro: document.getElementById('vf-siniestro').value.trim(),
           fecha_pago: document.getElementById('vf-fecha-pago').value || null,
           estado: document.getElementById('vf-estado').value,
@@ -2763,7 +2791,7 @@
         if (tipo === 'seguimiento' && !recordatorio_fecha) {
           let d = new Date(); let added = 0;
           while (added < 2) { d.setDate(d.getDate() + 1); if (d.getDay() !== 0 && d.getDay() !== 6) added++; }
-          recordatorio_fecha = d.toISOString().split('T')[0];
+          recordatorio_fecha = fechaLocalStr(d);
         }
         try {
           await api('/api/novedades', {
@@ -3190,7 +3218,7 @@
         editEventoId = null;
         selectedEvColor = 'accent';
         document.getElementById('ev-titulo').value = '';
-        document.getElementById('ev-fecha').value = fecha || new Date().toISOString().split('T')[0];
+        document.getElementById('ev-fecha').value = fecha || fechaLocalStr();
         document.getElementById('ev-hora').value = '';
         document.getElementById('ev-desc').value = '';
         document.querySelectorAll('.ev-color-btn').forEach(b => b.style.border = '3px solid transparent');
@@ -3250,7 +3278,7 @@
         document.getElementById('cal-month-label').textContent = `${meses[calMonth]} ${calYear}`;
 
         const evs = loadEventos();
-        const today = new Date().toISOString().split('T')[0];
+        const today = fechaLocalStr();
 
         // Build calendar grid
         const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=sun
