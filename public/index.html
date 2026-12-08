@@ -1852,7 +1852,13 @@
         // Some endpoints (like DELETE) return 204 with no body
         const text = await res.text();
         if (!text) return {};
-        try { return JSON.parse(text); } catch { return {}; }
+        try {
+          return JSON.parse(text);
+        } catch {
+          // El servidor respondió algo que no es JSON (ej. una página HTML):
+          // la API no está llegando al backend de Node.
+          throw new Error(`El servidor no devolvió datos en ${path} (respuesta ${res.status}, no es JSON)`);
+        }
       }
 
       // Escapa texto para insertarlo en HTML (contenido o atributos)
