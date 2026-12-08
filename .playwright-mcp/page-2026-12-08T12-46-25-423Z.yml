@@ -1,0 +1,64 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]: DAKAR CAR
+        - generic [ref=e6]: Chapería y pintura
+      - generic [ref=e7]:
+        - button "Cambiar modo claro / oscuro" [ref=e8] [cursor=pointer]:
+          - generic [ref=e10]: Modo claro
+        - button "Ver novedades" [ref=e11] [cursor=pointer]
+    - navigation "Navegación principal" [ref=e13]:
+      - generic [ref=e14]: PANEL
+      - generic [ref=e15] [cursor=pointer]: Dashboard
+      - generic [ref=e17] [cursor=pointer]: Novedades
+      - generic [ref=e19]: GESTIÓN
+      - generic [ref=e20] [cursor=pointer]: Vehículos
+      - generic [ref=e22] [cursor=pointer]: Clientes
+      - generic [ref=e24]: FLUJO
+      - generic [ref=e25] [cursor=pointer]: Seguimiento seguro
+      - generic [ref=e27] [cursor=pointer]: Listos p/ entregar
+      - generic [ref=e29]: AGENDA
+      - generic [ref=e30] [cursor=pointer]: Calendario
+      - generic [ref=e32]: TALLER
+      - generic [ref=e33] [cursor=pointer]: Stock de materiales
+      - generic [ref=e35]: DakarCar · Taller
+    - main [ref=e36]:
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: Dashboard
+            - generic [ref=e41]: Resumen general del taller
+          - button "Actualizar" [ref=e42] [cursor=pointer]
+        - generic [ref=e44]: Cargando...
+        - generic [ref=e46]: Alertas y recordatorios
+        - generic [ref=e50]:
+          - generic [ref=e51]: Últimos vehículos
+          - table [ref=e55]:
+            - rowgroup [ref=e56]:
+              - row [ref=e57]:
+                - columnheader "PATENTE" [ref=e58]
+                - columnheader "VEHÍCULO" [ref=e59]
+                - columnheader "CLIENTE" [ref=e60]
+                - columnheader "ESTADO" [ref=e61]
+                - columnheader "DÍAS" [ref=e62]
+            - rowgroup
+  - option "— Sin asignar —" [selected]
+  - option "Ingresado" [selected]
+  - option "En proceso"
+  - option "Esperando seguro"
+  - option "Con orden de trabajo"
+  - option "Reclamar franquicia"
+  - option "Facturado"
+  - option "Rechazado"
+  - option "Listo para entregar"
+  - option "Entregado"
+  - option "Sí, está en el taller" [selected]
+  - option "No — lo trae al terminar gestión"
+  - option "Información general" [selected]
+  - option "Seguimiento aseguradora"
+  - option "Alerta / urgente"
+  - option "Resuelto"
+  - option "— Seleccionar empleado —" [selected]
+  - status [ref=e63]:
+    - generic [ref=e65]: Supabase no configurado. Configure SUPABASE_URL y SUPABASE_KEY.

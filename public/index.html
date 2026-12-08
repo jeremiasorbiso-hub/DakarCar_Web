@@ -621,7 +621,9 @@
         align-items: start;
         transition: opacity 0.3s;
       }
-      .novedad-card.leida { opacity: 0.55; }
+      .novedad-card.leida .nov-title { color: var(--muted); font-weight: 500; }
+      .novedad-card.leida .nov-icon { opacity: 0.6; }
+      .novedad-card.leida { box-shadow: 0 0 0 1px var(--border); background: color-mix(in srgb, var(--t-superficie) 60%, var(--t-fondo)); }
       .nov-icon {
         width: 40px;
         height: 40px;
@@ -780,6 +782,13 @@
         box-shadow: 0 0 0 4px color-mix(in srgb, var(--t-acento) 15%, transparent);
       }
       .ayuda { font-size: 12px; color: var(--muted); line-height: 1.5; }
+      .fg.con-error input,
+      .fg.con-error select,
+      .fg.con-error textarea { border-color: var(--error); }
+      .fg.con-error input:focus,
+      .fg.con-error select:focus,
+      .fg.con-error textarea:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--error) 15%, transparent); }
+      .msj-error { font-size: 12px; color: var(--error); line-height: 1.4; }
       .nota-alerta {
         display: flex;
         gap: 10px;
@@ -805,8 +814,8 @@
       .section-divider:first-child { margin-top: 0; }
 
       /* ── DETALLE ── */
-      .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .detail-field { background: var(--surface2); border-radius: 12px; padding: 12px 14px; }
+      .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
+      .detail-field { padding: 12px 0; border-bottom: 1px solid var(--border); min-width: 0; }
       .detail-field.full { grid-column: 1 / -1; }
       .detail-field-label {
         font-size: 10px;
@@ -827,8 +836,6 @@
       .tl-time { font-size: 12px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
       /* ── CALENDARIO ── */
-      #page-calendario > .page-header,
-      #cal-layout { width: 100%; max-width: 1040px; margin-left: auto; margin-right: auto; }
       #cal-layout { display: grid; grid-template-columns: 1fr 320px; align-items: start; gap: 16px; }
       @media (max-width: 900px) { #cal-layout { grid-template-columns: 1fr !important; } }
 
@@ -907,10 +914,10 @@
       .btn-stock-add:hover { background: color-mix(in srgb, var(--ok) 18%, transparent); }
       .btn-stock-sub { border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); background: var(--red-dim); color: var(--error); }
       .btn-stock-sub:hover { background: color-mix(in srgb, var(--error) 18%, transparent); }
-      .stock-order-btns { display: flex; flex-direction: column; gap: 2px; }
+      .stock-order-btns { display: flex; gap: 4px; }
       .stock-order-btn {
-        width: 22px;
-        height: 18px;
+        width: 32px;
+        height: 32px;
         display: inline-grid;
         place-items: center;
         border-radius: 999px;
@@ -918,7 +925,7 @@
         border: 1px solid color-mix(in srgb, var(--t-titulo) 15%, transparent);
         color: var(--muted);
         cursor: pointer;
-        font-size: 11px;
+        font-size: 15px;
         transition: border-color 0.2s, color 0.2s, background 0.2s;
       }
       .stock-order-btn:hover:not(:disabled) { border-color: var(--t-acento); color: var(--t-acento); background: var(--accent-dim); }
@@ -1986,8 +1993,8 @@
                     Recordatorio${recordatoriosHoy.length > 1 ? 's' : ''} para hoy
                   </div>
                   ${recordatoriosHoy.map(a => `
-                    <div style="font-size:12px;color:var(--text);margin-bottom:2px">
-                      · ${a.titulo} ${a.vehiculos?.patente ? `<span style="color:var(--muted);font-family:var(--mono)">(${a.vehiculos.patente})</span>` : ''}
+                    <div style="font-size:13px;color:var(--text);margin-bottom:2px">
+                      ${escHtml(a.titulo)}${a.vehiculos?.patente && !String(a.titulo).includes(a.vehiculos.patente) ? ` <span style="color:var(--muted)">— ${escHtml(a.vehiculos.patente)}</span>` : ''}
                     </div>`).join('')}
                 </div>
                 <button class="icon-btn" style="flex-shrink:0" onclick="this.closest('#dash-recordatorio-hoy').remove()" title="Cerrar"><i class="ti ti-x"></i></button>
@@ -2006,27 +2013,28 @@
                   .map(a => {
                     const esHoy = a.recordatorio_fecha === hoyStr;
                     const esFuturo = a.recordatorio_fecha && a.recordatorio_fecha > hoyStr;
-                    const recordLabel = a.recordatorio_fecha
-                      ? `<span style="font-size:10px;font-family:var(--mono);color:${esHoy ? 'var(--accent)' : 'var(--muted)'}">
-                          <i class="ti ti-calendar" style="font-size:10px"></i>
-                          ${esHoy ? 'HOY' : esFuturo ? 'hasta ' + a.recordatorio_fecha : 'vencido ' + a.recordatorio_fecha}
+                    const recordLabel = a.recordatorio_fecha && !esHoy
+                      ? `<span style="font-size:12px;color:${esFuturo ? 'var(--muted)' : 'var(--orange)'}">
+                          <i class="ti ti-calendar" style="font-size:12px"></i>
+                          ${esFuturo ? 'Hasta el ' + fmtDia(a.recordatorio_fecha) : 'Vencido el ' + fmtDia(a.recordatorio_fecha)}
                         </span>` : '';
+                    const muestraPatente = a.vehiculos?.patente && !String(a.titulo).includes(a.vehiculos.patente);
                     return `
-          <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);${esHoy ? 'background:var(--orange-dim)' : ''}">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border)">
             <div style="width:8px;height:8px;border-radius:50%;background:${colorDot[a.tipo] || 'var(--muted)'};flex-shrink:0"></div>
             <div style="flex:1;min-width:0">
-              <div style="font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                ${a.titulo}
-                ${esHoy ? '<span style="font-size:10px;padding:2px 6px;background:var(--accent-dim);color:var(--accent);border-radius:999px;font-family:var(--mono)">HOY</span>' : ''}
+              <div style="font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                ${escHtml(a.titulo)}
+                ${esHoy ? '<span class="tag-urgente" style="margin-left:0"><i class="ti ti-bell-ringing"></i> Hoy</span>' : ''}
               </div>
-              ${a.descripcion ? `<div style="font-size:12px;color:var(--muted);margin-top:1px">${a.descripcion}</div>` : ''}
-              <div style="margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              ${a.descripcion ? `<div style="font-size:13px;color:var(--muted);margin-top:1px">${escHtml(a.descripcion)}</div>` : ''}
+              ${recordLabel || muestraPatente ? `<div style="margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                 ${recordLabel}
-                ${a.vehiculos?.patente ? `<span style="font-size:10px;font-family:var(--mono);color:var(--muted)">${a.vehiculos.patente}</span>` : ''}
-              </div>
+                ${muestraPatente ? `<span class="mono" style="font-size:12px;color:var(--muted)">${escHtml(a.vehiculos.patente)}</span>` : ''}
+              </div>` : ''}
             </div>
             ${a.vehiculo_id ? `<button class="btn btn-ghost" style="font-size:12px;padding:5px 10px;flex-shrink:0" onclick="openDetalle(${a.vehiculo_id})">Ver</button>` : ''}
-            <button class="icon-btn" style="flex-shrink:0" title="Marcar leída" onclick="marcarLeida(${a.id})"><i class="ti ti-check"></i></button>
+            <button class="icon-btn" style="flex-shrink:0" title="Marcar como leída" aria-label="Marcar como leída" onclick="marcarLeida(${a.id})"><i class="ti ti-check"></i></button>
           </div>`;
                   })
                   .join('');
@@ -2067,7 +2075,7 @@
         <td class="mono">
             ${v.patente}
             ${v.dias >= 15 ? '<span class="tag-urgente"><i class="ti ti-alert-triangle" style="font-size:10px"></i> urgente</span>' : ''}
-            <div style="font-size:10px; color:var(--muted); margin-top:2px;">Ref: ${v.nro_siniestro || 'Particular'}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:2px; white-space:nowrap;">${v.nro_siniestro ? 'Siniestro ' + escHtml(v.nro_siniestro) : 'Particular'}</div>
         </td>
         <td>${v.modelo}</td>
         <td>${v.cliente_nombre || '—'}</td>
@@ -2114,7 +2122,7 @@
               ${n.patente ? `<span class="pill pill-gray" style="font-size:10px">${n.patente}</span>` : ''}
             </div>
             <div class="nov-detail">${n.descripcion}</div>
-            ${n.recordatorio_fecha ? `<div style="margin-top:4px;font-size:11px;color:var(--orange);font-family:var(--mono)"><i class="ti ti-calendar" style="font-size:11px"></i> Recordatorio: ${n.recordatorio_fecha}</div>` : ''}
+            ${n.recordatorio_fecha ? `<div style="margin-top:4px;font-size:11px;color:var(--orange);font-family:var(--mono)"><i class="ti ti-calendar" style="font-size:12px"></i> Recordatorio: ${fmtDia(n.recordatorio_fecha)}</div>` : ''}
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
             <span class="nov-time">${fmtFecha(n.creado_en)}</span>
@@ -2177,7 +2185,7 @@
           <td class="mono" style="font-weight:600">
             ${escHtml(v.patente)}
             ${v.dias >= 15 ? '<span class="tag-urgente"><i class="ti ti-alert-triangle" style="font-size:10px"></i> urgente</span>' : ''}
-            <div style="font-size:12px; font-weight:500; color:var(--accent); margin-top:4px;">#${escHtml(v.nro_siniestro) || 'Particular'}</div>
+            <div style="font-size:12px; font-weight:500; color:var(--accent); margin-top:4px; white-space:nowrap;">${v.nro_siniestro ? 'Siniestro ' + escHtml(v.nro_siniestro) : 'Particular'}</div>
           </td>
           <td data-label="Vehículo">${escHtml(v.modelo)}</td>
           <td data-label="Fecha de pago">${v.fecha_pago ? fmtDia(v.fecha_pago) : '<span style="color:var(--muted)">Sin registrar</span>'}</td>
@@ -2326,7 +2334,7 @@
       <div class="detail-field"><div class="detail-field-label">TELÉFONO</div><div class="detail-field-val"><a href="tel:${v.cliente_telefono}" style="color:var(--blue)">${v.cliente_telefono || '—'}</a></div></div>
       <div class="detail-field"><div class="detail-field-label">AUTO EN TALLER</div><div class="detail-field-val">${v.en_taller === 'si' ? '<span class="pill pill-green">Sí</span>' : '<span class="pill pill-orange">No — trae al terminar</span>'}</div></div>
       
-      <div class="detail-field full" style="border: 1px solid var(--accent); background: var(--surface);">
+      <div class="detail-field full">
         <div class="detail-field-label" style="color: var(--accent);">COMPAÑÍAS / CASO ACTIVO</div>
         <div class="detail-field-val">
           Cliente: ${escHtml(v.aseguradora) || '—'} &nbsp;·&nbsp; Tercero: ${escHtml(v.aseguradora_tercero) || '—'}
@@ -2357,10 +2365,10 @@
                     <div>
                       <div class="tl-text" style="font-weight:500">${n.titulo}</div>
                       ${n.descripcion ? `<div class="tl-text" style="color:var(--muted);font-size:12px;margin-top:2px">${n.descripcion}</div>` : ''}
-                      ${n.recordatorio_fecha ? `<div style="margin-top:3px;font-size:11px;color:var(--orange);font-family:var(--mono)">Recordatorio: ${n.recordatorio_fecha}</div>` : ''}
+                      ${n.recordatorio_fecha ? `<div style="margin-top:3px;font-size:12px;color:var(--orange)">Recordatorio: ${fmtDia(n.recordatorio_fecha)}</div>` : ''}
                       <div class="tl-time">${fmtFecha(n.creado_en)}</div>
                     </div>
-                    <button class="icon-btn danger" style="width:24px;height:24px;font-size:11px;flex-shrink:0" title="Eliminar" onclick="eliminarNovedad(${n.id})"><i class="ti ti-trash"></i></button>
+                    <button class="icon-btn danger" title="Eliminar novedad" aria-label="Eliminar novedad" onclick="eliminarNovedad(${n.id})"><i class="ti ti-trash"></i></button>
                   </div>
                 </div>
               </div>`
@@ -2457,8 +2465,10 @@
           observaciones: document.getElementById('vf-obs').value.trim(),
           ruta_documentacion: document.getElementById('vf-doc-path').value.trim() || null,
         };
-        if (!body.patente || !body.modelo)
-          return showToast('Ingrese la patente y el modelo.', 'error');
+        if (marcarErrores([
+          !body.patente && { id: 'vf-patente', msg: 'Ingrese la patente.' },
+          !body.modelo && { id: 'vf-modelo', msg: 'Ingrese la marca y el modelo.' },
+        ])) return;
         try {
           if (editVehId) {
             await api(`/api/vehiculos/${editVehId}`, { method: 'PUT', body });
@@ -2563,8 +2573,10 @@
           direccion: document.getElementById('cf-dir').value.trim(),
           observaciones: document.getElementById('cf-obs').value.trim(),
         };
-        if (!body.nombre || !body.telefono)
-          return showToast('Ingrese el nombre y el teléfono.', 'error');
+        if (marcarErrores([
+          !body.nombre && { id: 'cf-nombre', msg: 'Ingrese el nombre.' },
+          !body.telefono && { id: 'cf-tel', msg: 'Ingrese el teléfono.' },
+        ])) return;
         try {
           if (editCliId) {
             await api(`/api/clientes/${editCliId}`, { method: 'PUT', body });
@@ -2629,7 +2641,7 @@
         let titulo;
         if (tipo === 'alerta') {
           titulo = document.getElementById('nf-titulo').value.trim();
-          if (!titulo) return showToast('Ingrese un título para la alerta.', 'error');
+          if (marcarErrores([!titulo && { id: 'nf-titulo', msg: 'Ingrese un título para la alerta.' }])) return;
         } else {
           const tipoLabel = { info: 'NOVEDAD', seguimiento: 'SEGUIMIENTO', ok: 'RESUELTO' }[tipo] || 'NOVEDAD';
           titulo = _novPatente ? `${_novPatente} ${tipoLabel}` : tipoLabel;
@@ -2708,7 +2720,7 @@
         const now = new Date();
         const hh = String(now.getHours()).padStart(2,'0');
         const mm = String(now.getMinutes()).padStart(2,'0');
-        const fecha = now.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+        const fecha = fmtDia(now);
         log.unshift({ id: Date.now(), tipo, fecha, hora: `${hh}:${mm}`, item: itemNombre, cantidad: Number(cantidad), empleado: empleado || '' });
         saveStockLog(log);
       }
@@ -2745,16 +2757,16 @@
             <div class="stock-cat-header" onclick="toggleStockCat(${cat.id})">
               <div class="stock-cat-header-left">
                 <div class="stock-order-btns" onclick="event.stopPropagation()">
-                  <button class="stock-order-btn" title="Subir categoría" ${isFirst ? 'disabled' : ''} onclick="moveStockCat(${cat.id},-1)">⬆</button>
-                  <button class="stock-order-btn" title="Bajar categoría" ${isLast  ? 'disabled' : ''} onclick="moveStockCat(${cat.id}, 1)">⬇</button>
+                  <button class="stock-order-btn" title="Subir categoría" ${isFirst ? 'disabled' : ''} onclick="moveStockCat(${cat.id},-1)" aria-label="Subir categoría"><i class="ti ti-arrow-up"></i></button>
+                  <button class="stock-order-btn" title="Bajar categoría" ${isLast  ? 'disabled' : ''} onclick="moveStockCat(${cat.id}, 1)" aria-label="Bajar categoría"><i class="ti ti-arrow-down"></i></button>
                 </div>
                 <i class="ti ti-chevron-right stock-cat-chevron" id="stock-chev-${cat.id}"></i>
                 <span class="stock-cat-name">${cat.nombre}</span>
                 <span class="stock-cat-count">${items.length} ítem${items.length !== 1 ? 's' : ''}</span>
               </div>
               <div style="display:flex;gap:6px" onclick="event.stopPropagation()">
-                <button class="icon-btn" style="width:26px;height:26px;font-size:12px" title="Editar categoría" onclick="openEditStockCat(${cat.id})"><i class="ti ti-edit"></i></button>
-                <button class="icon-btn danger" style="width:26px;height:26px;font-size:12px" title="Eliminar categoría" onclick="deleteStockCat(${cat.id})"><i class="ti ti-trash"></i></button>
+                <button class="icon-btn" title="Editar categoría" aria-label="Editar categoría" onclick="openEditStockCat(${cat.id})"><i class="ti ti-edit"></i></button>
+                <button class="icon-btn danger" title="Eliminar categoría" aria-label="Eliminar categoría" onclick="deleteStockCat(${cat.id})"><i class="ti ti-trash"></i></button>
               </div>
             </div>
             <div class="stock-items" id="stock-items-${cat.id}">
@@ -2772,8 +2784,8 @@
                   <div style="display:flex;gap:5px;margin-left:auto;flex-wrap:nowrap;align-items:center">
                     <button class="btn-stock-add" onclick="openSumar(${cat.id},${item.id})" title="Sumar stock"><i class="ti ti-plus" style="font-size:10px"></i> Sumar</button>
                     <button class="btn-stock-sub" onclick="openRetirar(${cat.id},${item.id})" title="Retirar stock"><i class="ti ti-minus" style="font-size:10px"></i> Retirar</button>
-                    <button class="icon-btn" style="width:24px;height:24px;font-size:11px" title="Editar" onclick="openEditStockItem(${cat.id},${item.id})"><i class="ti ti-edit"></i></button>
-                    <button class="icon-btn danger" style="width:24px;height:24px;font-size:11px" title="Eliminar" onclick="deleteStockItem(${cat.id},${item.id})"><i class="ti ti-trash"></i></button>
+                    <button class="icon-btn" title="Editar ítem" aria-label="Editar ítem" onclick="openEditStockItem(${cat.id},${item.id})"><i class="ti ti-edit"></i></button>
+                    <button class="icon-btn danger" title="Eliminar ítem" aria-label="Eliminar ítem" onclick="deleteStockItem(${cat.id},${item.id})"><i class="ti ti-trash"></i></button>
                   </div>
                 </div>`;
               }).join('')}
@@ -2826,7 +2838,7 @@
 
       function saveStockCategoria() {
         const nombre = document.getElementById('scat-nombre').value.trim().toUpperCase();
-        if (!nombre) return showToast('Ingrese el nombre.', 'error');
+        if (marcarErrores([!nombre && { id: 'scat-nombre', msg: 'Ingrese el nombre de la categoría.' }])) return;
         const cats = loadStock();
         if (_stockEditCatId) {
           const idx = cats.findIndex(c => c.id === _stockEditCatId);
@@ -2896,7 +2908,7 @@
 
       function saveStockItem() {
         const nombre      = document.getElementById('sitem-nombre').value.trim().toUpperCase();
-        if (!nombre) return showToast('Ingrese el nombre.', 'error');
+        if (marcarErrores([!nombre && { id: 'sitem-nombre', msg: 'Ingrese el nombre del ítem.' }])) return;
         const cantidad    = document.getElementById('sitem-cantidad').value;
         const stockMinimo = document.getElementById('sitem-minimo').value;
         const notas       = document.getElementById('sitem-notas').value.trim().toUpperCase();
@@ -2954,7 +2966,7 @@
 
       function confirmSumar() {
         const qty = parseInt(document.getElementById('sumar-cantidad').value, 10);
-        if (!qty || qty < 1) return showToast('Ingrese una cantidad válida', 'error');
+        if (marcarErrores([(!qty || qty < 1) && { id: 'sumar-cantidad', msg: 'Ingrese una cantidad mayor a cero.' }])) return;
         const cats = loadStock();
         const catIdx  = cats.findIndex(c => c.id === _stockMovCatId);
         const itemIdx = cats[catIdx]?.items.findIndex(i => i.id === _stockMovItemId);
@@ -2989,8 +3001,10 @@
       function confirmRetirar() {
         const qty      = parseInt(document.getElementById('retirar-cantidad').value, 10);
         const empleado = document.getElementById('retirar-empleado').value;
-        if (!qty || qty < 1)  return showToast('Ingrese una cantidad válida', 'error');
-        if (!empleado)        return showToast('Seleccione un empleado', 'error');
+        if (marcarErrores([
+          (!qty || qty < 1) && { id: 'retirar-cantidad', msg: 'Ingrese una cantidad mayor a cero.' },
+          !empleado && { id: 'retirar-empleado', msg: 'Seleccione quién retira.' },
+        ])) return;
         const cats = loadStock();
         const catIdx  = cats.findIndex(c => c.id === _stockMovCatId);
         const itemIdx = cats[catIdx]?.items.findIndex(i => i.id === _stockMovItemId);
@@ -3026,8 +3040,8 @@
             <thead><tr><th>TIPO</th><th>FECHA</th><th>HORA</th><th>ÍTEM</th><th>CANTIDAD</th><th>EMPLEADO</th></tr></thead>
             <tbody>
               ${log.map(e => `<tr>
-                <td class="${e.tipo === 'Ingreso' ? 'stock-log-ingreso' : 'stock-log-retiro'}">${e.tipo === 'Ingreso' ? '▲ INGRESO' : '▼ RETIRO'}</td>
-                <td class="mono">${e.fecha}</td>
+                <td class="${e.tipo === 'Ingreso' ? 'stock-log-ingreso' : 'stock-log-retiro'}">${e.tipo === 'Ingreso' ? '<i class="ti ti-arrow-up"></i> Ingreso' : '<i class="ti ti-arrow-down"></i> Retiro'}</td>
+                <td class="mono">${escHtml(String(e.fecha || '').replace(/\//g, '-'))}</td>
                 <td class="mono">${e.hora}</td>
                 <td style="text-transform:uppercase;font-weight:500">${e.item}</td>
                 <td class="mono">${fmtQty(e.cantidad)}</td>
@@ -3098,7 +3112,10 @@
       function saveEvento() {
         const titulo = document.getElementById('ev-titulo').value.trim();
         const fecha = document.getElementById('ev-fecha').value;
-        if (!titulo || !fecha) return showToast('Ingrese el título y la fecha.', 'error');
+        if (marcarErrores([
+          !titulo && { id: 'ev-titulo', msg: 'Ingrese el título del evento.' },
+          !fecha && { id: 'ev-fecha', msg: 'Elija la fecha.' },
+        ])) return;
         const evs = loadEventos();
         if (editEventoId) {
           const idx = evs.findIndex(e => e.id === editEventoId);
@@ -3184,7 +3201,7 @@
         } else {
           upEl.innerHTML = upcoming.map(ev => {
             const d = new Date(ev.fecha + 'T12:00:00');
-            const label = d.toLocaleDateString('es-AR', { day: '2-digit', month: 'short' });
+            const label = fmtDia(d);
             const color = colorVars[ev.color] || colorVars.accent;
             return `<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--surface2);border-radius:12px">
               <span style="width:9px;height:9px;border-radius:50%;background:${color};flex-shrink:0;margin-top:6px"></span>
@@ -3194,8 +3211,8 @@
                 ${ev.desc ? `<div style="font-size:11px;color:var(--muted);margin-top:2px">${ev.desc}</div>` : ''}
               </div>
               <div style="display:flex;gap:4px;flex-shrink:0">
-                <button class="icon-btn" style="width:28px;height:28px;font-size:14px" onclick="openEditEvento(${ev.id})" title="Editar"><i class="ti ti-edit"></i></button>
-                <button class="icon-btn danger" style="width:28px;height:28px;font-size:14px" onclick="eliminarEvento(${ev.id})" title="Eliminar"><i class="ti ti-trash"></i></button>
+                <button class="icon-btn" onclick="openEditEvento(${ev.id})" title="Editar evento" aria-label="Editar evento"><i class="ti ti-edit"></i></button>
+                <button class="icon-btn danger" onclick="eliminarEvento(${ev.id})" title="Eliminar evento" aria-label="Eliminar evento"><i class="ti ti-trash"></i></button>
               </div>
             </div>`;
           }).join('');
@@ -3204,11 +3221,64 @@
 
       // ── UTILIDADES ─────────────────────────────────────────────────────────────
       function closeModal(id) {
-        document.getElementById(id).classList.remove('open');
+        const overlay = document.getElementById(id);
+        overlay.classList.remove('open');
+        limpiarErrores(overlay);
       }
       function overlayClose(e, id) {
         if (e.target === e.currentTarget) closeModal(id);
       }
+      // Validación propia: marca cada campo con error, muestra el mensaje debajo,
+      // hace temblar la ventana y lleva el foco al primero. Devuelve true si hubo errores.
+      function limpiarErrores(raiz) {
+        raiz.querySelectorAll('.fg.con-error').forEach((fg) => {
+          fg.classList.remove('con-error');
+          fg.querySelector('.msj-error')?.remove();
+          fg.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid');
+        });
+      }
+      function marcarErrores(lista) {
+        const errores = lista.filter(Boolean);
+        const primero = errores[0] && document.getElementById(errores[0].id);
+        if (primero) limpiarErrores(primero.closest('.modal') || document);
+        errores.forEach(({ id, msg }) => {
+          const campo = document.getElementById(id);
+          const fg = campo?.closest('.fg');
+          if (!fg) return;
+          fg.classList.add('con-error');
+          campo.setAttribute('aria-invalid', 'true');
+          const m = document.createElement('div');
+          m.className = 'msj-error';
+          m.id = id + '-error';
+          m.textContent = msg;
+          campo.setAttribute('aria-describedby', m.id);
+          fg.appendChild(m);
+        });
+        if (!primero) return false;
+        primero.focus();
+        sacudirVentana();
+        return true;
+      }
+      // Al corregir un campo, su error desaparece
+      ['input', 'change'].forEach((ev) =>
+        document.addEventListener(ev, (e) => {
+          const fg = e.target.closest?.('.fg.con-error');
+          if (!fg) return;
+          fg.classList.remove('con-error');
+          fg.querySelector('.msj-error')?.remove();
+          e.target.removeAttribute('aria-invalid');
+        })
+      );
+      function sacudirVentana() {
+        const abiertas = document.querySelectorAll('.overlay.open .modal');
+        const modal = abiertas[abiertas.length - 1];
+        if (!modal) return;
+        modal.classList.remove('temblor');
+        void modal.offsetWidth;
+        modal.classList.add('temblor');
+        modal.addEventListener('animationend', () => modal.classList.remove('temblor'), { once: true });
+      }
+
       // Escape cierra la ventana que esté más arriba
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
@@ -3228,16 +3298,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => t.classList.remove('show'), 6000);
         // Error con una ventana abierta: la ventana tiembla brevemente
-        if (type === 'error') {
-          const abiertas = document.querySelectorAll('.overlay.open .modal');
-          const modal = abiertas[abiertas.length - 1];
-          if (modal) {
-            modal.classList.remove('temblor');
-            void modal.offsetWidth;
-            modal.classList.add('temblor');
-            modal.addEventListener('animationend', () => modal.classList.remove('temblor'), { once: true });
-          }
-        }
+        if (type === 'error') sacudirVentana();
       }
 
       // Confirmación propia, en lugar de confirm() del navegador.
